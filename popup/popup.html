@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lichess, chess.com style</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="" width="28" height="28">
+    <h1>Lichess<span>, chess.com style</span></h1>
+    <label class="sw" title="Turn the whole extension on or off"><input type="checkbox" id="enabled"><i></i></label>
+  </header>
+
+  <section>
+    <h2>Board</h2>
+    <div class="boards" id="boards"></div>
+  </section>
+
+  <section>
+    <h2>Pieces</h2>
+    <select id="pieces"></select>
+    <div class="preview" id="preview"></div>
+  </section>
+
+  <section class="toggles">
+    <h2>Features</h2>
+    <label><span>Game Review on analysed games</span><span class="sw"><input type="checkbox" id="review"><i></i></span></label>
+    <label><span>Move rating badge on the board</span><span class="sw"><input type="checkbox" id="boardBadges"><i></i></span></label>
+    <label><span>Dots for legal moves</span><span class="sw"><input type="checkbox" id="moveHints"><i></i></span></label>
+    <label><span>Collapsed sidebar</span><span class="sw"><input type="checkbox" id="navCollapsed"><i></i></span></label>
+  </section>
+
+  <footer>Changes apply instantly to open lichess tabs.</footer>
+  <script src="../src/config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

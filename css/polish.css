@@ -1,0 +1,142 @@
+/* =====================================================================
+   Polish pass: remove lichess's own look (branding, accent colours,
+   uppercase headings, mascots) page by page.
+   ===================================================================== */
+
+/* ---------- accents ---------- */
+html[data-lcc] {
+  --c-brag: #e6a23c !important;           /* lichess orange → warm chess.com gold */
+  --c-brag-hover: #f0b65a !important;
+  --c-accent: #81b64c !important;
+  --c-accent-dim: #5d8a36 !important;
+  --c-accent-faint: #81b64c66 !important;
+  --c-accent-clear: #a3d160 !important;
+  --c-fancy: #a97fd6 !important;
+}
+html[data-lcc] h1, html[data-lcc] h2, html[data-lcc] h3, html[data-lcc] legend,
+html[data-lcc] .box__top h1, html[data-lcc] .categ h2, html[data-lcc] main h2 {
+  text-transform: none !important;
+  letter-spacing: -.005em !important;
+}
+
+/* progress bars (learn / practice / puzzles) */
+html[data-lcc] .progress { background: #3c3a37 !important; border-radius: 999px !important; overflow: hidden; border: 0 !important; height: 26px; position: relative; }
+html[data-lcc] .progress .bar { background: var(--lcc-green) !important; border-radius: 999px; }
+html[data-lcc] .progress .text { color: #fff !important; font-weight: 800; position: relative; z-index: 1; }
+
+/* ---------- lichess promos and mascots ---------- */
+html[data-lcc] .lobby__support,
+html[data-lcc] .lobby__tv > .lobby__support-link,
+html[data-lcc] .lobby__puzzle > .lobby__support-link,
+html[data-lcc] .about-side,
+html[data-lcc] .lobby__about,
+html[data-lcc] .lobby__feed .daily-feed__more,
+html[data-lcc] .learn__side-home__header img.decoration,
+html[data-lcc] .practice-side__decoration,
+html[data-lcc] .site-title-nav__donate,
+html[data-lcc] #announce,
+html[data-lcc] .footer-links { display: none !important; }
+
+/* ---------- learn ---------- */
+html[data-lcc] .learn__side { padding: 18px !important; }
+html[data-lcc] .learn__side-home__header, html[data-lcc] .practice-side__header { text-align: left !important; display: block !important; padding: 0 0 12px !important; }
+html[data-lcc] .learn__side-home__title h1, html[data-lcc] .practice-side__title h1 { font-size: 28px !important; color: #fff !important; margin: 0 !important; }
+html[data-lcc] .learn__side-home__title h2, html[data-lcc] .practice-side__title h2 { font-size: 15px !important; color: var(--lcc-text-dim) !important; font-weight: 600 !important; margin: 4px 0 0 !important; }
+html[data-lcc] .learn-stages .categ h2 { font-size: 22px !important; color: #fff !important; font-weight: 800 !important; margin: 18px 0 10px !important; }
+html[data-lcc] .learn-stages .stage { min-height: 76px; border: 0 !important; }
+html[data-lcc] .learn-stages .stage img { filter: none !important; background: linear-gradient(160deg, #8fc25a, #5d8a36) !important; border-radius: 8px; }
+html[data-lcc] .learn-stages .stage .attention-effect { display: none !important; }
+html[data-lcc] .learn-stages .stage h3 { color: #fff !important; font-weight: 800 !important; font-size: 17px !important; }
+html[data-lcc] .learn-stages .stage .subtitle { color: var(--lcc-text-dim) !important; }
+html[data-lcc] .learn-stages .ribbon { background: var(--lcc-green) !important; }
+html[data-lcc] .learn-stages .stage.ongoing { box-shadow: inset 0 0 0 2px var(--lcc-green) !important; }
+html[data-lcc] .learn__side .actions a, html[data-lcc] .learn__side .actions button { color: var(--lcc-text-dim) !important; }
+
+/* practice */
+html[data-lcc] .practice-side { padding: 18px !important; }
+html[data-lcc] .page-menu__content.practice-app, html[data-lcc] main.page-menu .practice-app { background: transparent !important; }
+html[data-lcc] .practice-app .section h2, html[data-lcc] main.page-menu h2 { color: #fff !important; font-size: 20px !important; font-weight: 800 !important; }
+html[data-lcc] .practice-app .study, html[data-lcc] main.page-menu a.study {
+  background: var(--lcc-panel) !important; border-radius: 10px !important; border: 0 !important; padding: 10px 12px !important;
+}
+html[data-lcc] main.page-menu a.study:hover { background: var(--lcc-raised) !important; }
+html[data-lcc] main.page-menu a.study icon { filter: hue-rotate(165deg) saturate(.85); }
+html[data-lcc] main.page-menu a.study h3 { color: #fff !important; font-weight: 800 !important; }
+html[data-lcc] main.page-menu a.study.done icon::after { color: var(--lcc-green) !important; }
+
+/* ---------- tournaments ---------- */
+html[data-lcc] .tour-home__side { background: var(--lcc-panel); border-radius: 10px; padding: 14px !important; align-self: start; }
+html[data-lcc] .tour-home__side h2 { color: #fff !important; font-weight: 800 !important; }
+html[data-lcc] .tsht {
+  background: #3c3a37 !important; color: #e6e5e4 !important; border-radius: 6px !important;
+  box-shadow: inset 4px 0 0 var(--lcc-green), inset 0 -2px 0 rgba(0, 0, 0, .25) !important;
+}
+html[data-lcc] .tsht:hover { background: #4a4845 !important; }
+html[data-lcc] .tsht-max-rating { box-shadow: inset 4px 0 0 #a97fd6, inset 0 -2px 0 rgba(0, 0, 0, .25) !important; }
+html[data-lcc] .tsht-variant { box-shadow: inset 4px 0 0 #d4a373, inset 0 -2px 0 rgba(0, 0, 0, .25) !important; }
+html[data-lcc] .tsht-daily, html[data-lcc] .tsht-thematic { box-shadow: inset 4px 0 0 #4aa3df, inset 0 -2px 0 rgba(0, 0, 0, .25) !important; }
+html[data-lcc] .tsht-unique, html[data-lcc] .tsht-yearly, html[data-lcc] .tsht-monthly, html[data-lcc] .tsht-weekly, html[data-lcc] .tsht-marathon, html[data-lcc] .tsht-shield {
+  background: #4a3d22 !important; box-shadow: inset 4px 0 0 #e6a23c, inset 0 -2px 0 rgba(0, 0, 0, .25) !important;
+}
+html[data-lcc] .tsht-finished { opacity: .45 !important; }
+html[data-lcc] .tsht .body { color: inherit !important; }
+html[data-lcc] .tour-chart__inner, html[data-lcc] .tour-home__schedule { background: var(--lcc-panel) !important; }
+html[data-lcc] .tour-chart .timeheader { color: var(--lcc-text-dim) !important; }
+html[data-lcc] .tour-chart .timeline .timeheader.hour { color: #fff !important; }
+
+/* tournament + swiss pages themselves */
+html[data-lcc] .tour__main, html[data-lcc] .swiss__main, html[data-lcc] .tour__side, html[data-lcc] .swiss__side { background: var(--lcc-panel) !important; border-radius: 10px !important; }
+html[data-lcc] .tour__main__header, html[data-lcc] .swiss__main__header { background: var(--lcc-panel-dark) !important; }
+
+/* ---------- TV / current games ---------- */
+html[data-lcc] .tv-channels .tv-channel, html[data-lcc] .subnav .tv-channel { border-radius: 8px !important; margin: 2px 6px !important; }
+html[data-lcc] .tv-channel::before, html[data-lcc] .tv-channel [data-icon]::before { color: #8b8987 !important; }
+html[data-lcc] .tv-channel.active::before, html[data-lcc] .tv-channel:hover::before { color: var(--lcc-green) !important; }
+html[data-lcc] .tv-channel strong { color: #fff !important; font-weight: 800 !important; text-transform: none !important; }
+html[data-lcc] .tv-channel.active { background: var(--lcc-raised) !important; box-shadow: inset 3px 0 0 var(--lcc-green) !important; }
+html[data-lcc] .now-playing .mini-game, html[data-lcc] .games .mini-game { background: var(--lcc-panel) !important; border-radius: 8px !important; padding: 4px !important; }
+
+/* ---------- forum / blog / team ---------- */
+html[data-lcc] .forum .categ, html[data-lcc] table.forum-list { background: var(--lcc-panel) !important; }
+html[data-lcc] .forum-list .subject a, html[data-lcc] .forum h2 a, html[data-lcc] .forum-categ .subject a { color: #fff !important; font-weight: 800; }
+html[data-lcc] .forum-post, html[data-lcc] .forum-post__message { border-color: var(--lcc-line) !important; }
+html[data-lcc] .ublog-post-card { background: var(--lcc-panel) !important; border-radius: 10px !important; border: 0 !important; overflow: hidden; }
+html[data-lcc] .ublog-post-card:hover { background: var(--lcc-raised) !important; }
+html[data-lcc] .ublog-post-card__title { color: #fff !important; font-weight: 800 !important; }
+
+/* ---------- study / broadcast lists ---------- */
+html[data-lcc] .study-index .study, html[data-lcc] .studies .study { border-color: var(--lcc-line) !important; }
+html[data-lcc] .study-index .study:hover, html[data-lcc] .studies .study:hover { background: var(--lcc-raised) !important; }
+html[data-lcc] .study .overlay, html[data-lcc] .studies .study h2 { color: #fff !important; }
+html[data-lcc] .relay-card, html[data-lcc] .relay-widget { background: var(--lcc-panel) !important; border-radius: 10px !important; border: 0 !important; overflow: hidden; }
+html[data-lcc] .relay-card:hover { background: var(--lcc-raised) !important; }
+
+/* ---------- analysis board page ---------- */
+html[data-lcc] main.analyse .analyse__side { background: transparent !important; }
+html[data-lcc] main.analyse .analyse__side .mselect { background: var(--lcc-panel) !important; }
+html[data-lcc] .analyse__underboard .copyables { background: var(--lcc-panel); border-radius: 10px; padding: 12px; }
+html[data-lcc] .analyse__underboard .copyables label { color: var(--lcc-text-dim); font-weight: 700; }
+html[data-lcc] .ceval .engine { color: var(--lcc-text-dim) !important; }
+
+/* ---------- board editor ---------- */
+html[data-lcc] .board-editor .spare { background: var(--lcc-panel) !important; border-radius: 8px !important; }
+html[data-lcc] .board-editor .spare .no-square.selected-square { background: var(--lcc-green) !important; }
+html[data-lcc] .board-editor__tools { background: var(--lcc-panel) !important; border-radius: 10px; padding: 12px !important; }
+html[data-lcc] .board-editor__tools .actions a, html[data-lcc] .board-editor__tools .actions button { border-radius: 6px !important; }
+
+/* ---------- player / leaderboards ---------- */
+html[data-lcc] .user-top, html[data-lcc] .leaderboard .box, html[data-lcc] .user_lists .box { background: var(--lcc-panel) !important; border-radius: 10px !important; }
+html[data-lcc] .user-top h2, html[data-lcc] .user_lists h2 { color: #fff !important; font-weight: 800 !important; }
+html[data-lcc] .user-top h2::before, html[data-lcc] .user-top h2 [data-icon]::before { color: var(--lcc-green) !important; }
+
+/* ---------- Puzzle Storm / Racer / Streak ---------- */
+html[data-lcc] .puz-side__top, html[data-lcc] .puz-side__solved, html[data-lcc] .puz-side__table { background: var(--lcc-panel) !important; border-radius: 10px !important; }
+html[data-lcc] .puz-side__start__text, html[data-lcc] .storm--play .puz-side__start__text { color: #e6a23c !important; }
+html[data-lcc] .puz-clock__time { color: #fff !important; font-family: var(--lcc-font) !important; font-weight: 800 !important; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+html[data-lcc] .puz-side__start__text strong { font-weight: 800 !important; }
+html[data-lcc] .storm-dashboard .storm-dashboard__high__periods .storm-dashboard__high__period { background: var(--lcc-panel) !important; border-radius: 10px !important; }
+
+/* ---------- misc ---------- */
+html[data-lcc] a.text, html[data-lcc] .button-link { color: var(--c-link) !important; }
+html[data-lcc] .infinite-scroll .pager { display: none; }
+html[data-lcc] .error-page, html[data-lcc] .not-found { color: #fff; }

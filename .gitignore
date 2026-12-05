@@ -1,0 +1,19 @@
+# AI planning notes and old experiments, not part of the extension
+.cursor/
+gemini/
+baseline/
+legacy/
+DECISIONS.md
+NEXT_SESSION_PROMPT.md
+PROJECT_STATE.md
+README_FIRST.md
+
+# showcase working files (only the finished slides are kept)
+showcase/raw/
+showcase/preview/
+showcase/slide.html
+
+*.zip
+.DS_Store
+Thumbs.db
+showcase/out/

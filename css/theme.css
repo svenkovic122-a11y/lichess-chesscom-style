@@ -1,0 +1,279 @@
+/* =====================================================================
+   Lichess → chess.com look: global theme
+   Everything is scoped under html[data-lcc] so the popup toggle can switch it off.
+   ===================================================================== */
+
+html[data-lcc] {
+  --lcc-page: #312e2b;
+  --lcc-nav-bg: #262421;
+  --lcc-panel: #262522;
+  --lcc-panel-dark: #21201d;
+  --lcc-panel-zebra: #2a2926;
+  --lcc-raised: #3c3a37;
+  --lcc-raised-hover: #484643;
+  --lcc-line: #3c3a37;
+  --lcc-line-soft: rgba(255, 255, 255, 0.06);
+  --lcc-text: #c3c2c1;
+  --lcc-text-strong: #ffffff;
+  --lcc-text-dim: #989795;
+  --lcc-text-faint: #6f6d6a;
+  --lcc-green: #81b64c;
+  --lcc-green-hover: #a3d160;
+  --lcc-green-shadow: #45753c;
+  --lcc-red: #e02828;
+  --lcc-gold: #f5b800;
+  --lcc-radius: 6px;
+  --lcc-radius-lg: 10px;
+  --lcc-font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, "Noto Chess", sans-serif;
+
+  /* lichess design tokens, re-pointed at the chess.com palette */
+  ---site-hue: 30deg !important;
+  --c-bg: var(--lcc-panel) !important;
+  --c-bg-box: var(--lcc-panel) !important;
+  --c-bg-high: var(--lcc-panel) !important;
+  --c-bg-page: var(--lcc-page) !important;
+  --c-bg-low: var(--lcc-raised) !important;
+  --c-bg-mid: var(--lcc-panel-zebra) !important;
+  --c-bg-zebra: var(--lcc-panel-zebra) !important;
+  --c-bg-zebra2: #33312e !important;
+  --c-bg-popup: var(--lcc-panel) !important;
+  --c-bg-header-dropdown: var(--lcc-panel) !important;
+  --c-bg-input: var(--lcc-panel-dark) !important;
+  --c-page-input: var(--lcc-panel-dark) !important;
+  --c-bg-variation: var(--lcc-panel-zebra) !important;
+  --c-bg-opaque: var(--lcc-panel) !important;
+  --c-body-gradient: var(--lcc-page) !important;
+  --c-font: var(--lcc-text) !important;
+  --c-font-dim: var(--lcc-text-dim) !important;
+  --c-font-dimmer: var(--lcc-text-faint) !important;
+  --c-font-clear: #e6e5e4 !important;
+  --c-font-clearer: var(--lcc-text-strong) !important;
+  --c-font-page: var(--lcc-text) !important;
+  --c-font-shadow: rgba(0, 0, 0, .35) !important;
+  --c-header-dropdown: var(--lcc-text) !important;
+  --c-shade: #403d39 !important;
+  --c-dark: #21201d !important;
+  --c-border: var(--lcc-line) !important;
+  --c-border-page: var(--lcc-line) !important;
+  --c-border-light: #57534f !important;
+  --c-primary: var(--lcc-green) !important;
+  --c-primary-clear: var(--lcc-green-hover) !important;
+  --c-primary-dim: #5d8a36 !important;
+  --c-secondary: var(--lcc-green) !important;
+  --c-secondary-dim: #5d8a36 !important;
+  --c-secondary-dimmer: #45753c !important;
+  --c-link: #a7cf7c !important;
+  --c-link-dim: var(--lcc-green) !important;
+  --c-link-clear: #c3e09e !important;
+  --c-link-hover: #c3e09e !important;
+  --c-metal-top: var(--lcc-raised) !important;
+  --c-metal-bottom: var(--lcc-raised) !important;
+  --c-metal-top-hover: var(--lcc-raised-hover) !important;
+  --c-metal-bottom-hover: var(--lcc-raised-hover) !important;
+  --c-pool-button: var(--lcc-panel-zebra) !important;
+  --c-good: var(--lcc-green) !important;
+  --c-bad: var(--lcc-red) !important;
+  --c-error: var(--lcc-red) !important;
+  --c-dasher: var(--lcc-green) !important;
+  --c-chat-host-bg: #4a6b2e66 !important;
+  --c-chat-mention-bg: #3d5a2466 !important;
+  --c-inaccuracy: #f7c631 !important;
+  --c-mistake: #ffa459 !important;
+  --c-blunder: #fa412d !important;
+  --c-brilliant: #26c2a3 !important;
+  --c-good-move: #96bc4b !important;
+  --c-paper: #2b2926 !important;
+}
+
+/* ---------- page + type ---------------------------------------------- */
+html[data-lcc],
+html[data-lcc] body {
+  background: var(--lcc-page) !important;
+  color: var(--lcc-text);
+  font-family: var(--lcc-font) !important;
+}
+html[data-lcc] body { --font: var(--lcc-font); }
+html[data-lcc] ::selection { background: rgba(129, 182, 76, .45); }
+
+html[data-lcc] h1, html[data-lcc] h2, html[data-lcc] .box__top h1, html[data-lcc] .page-menu__content h1 {
+  color: var(--lcc-text-strong);
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+html[data-lcc] a { transition: color .1s; }
+
+/* custom scrollbars like chess.com */
+html[data-lcc] * { scrollbar-width: thin; scrollbar-color: #4b4845 transparent; }
+html[data-lcc] ::-webkit-scrollbar { width: 8px; height: 8px; }
+html[data-lcc] ::-webkit-scrollbar-thumb { background: #4b4845; border-radius: 8px; }
+html[data-lcc] ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- boxes / panels ------------------------------------------- */
+html[data-lcc] .box,
+html[data-lcc] .page-menu__content,
+html[data-lcc] .page-menu__menu,
+html[data-lcc] .round__side .game__meta,
+html[data-lcc] .mchat,
+html[data-lcc] .puzzle__side__metas,
+html[data-lcc] .puzzle__side__user,
+html[data-lcc] .puzzle__side__config,
+html[data-lcc] .puzzle__side__theme,
+html[data-lcc] .lobby__box,
+html[data-lcc] .lobby__timeline,
+html[data-lcc] .tour__side,
+html[data-lcc] .swiss__side,
+html[data-lcc] .study__side,
+html[data-lcc] .analyse__side .mselect,
+html[data-lcc] .crosstable {
+  background: var(--lcc-panel) !important;
+  border: 0 !important;
+  border-radius: var(--lcc-radius-lg) !important;
+  box-shadow: none !important;
+}
+html[data-lcc] .box { overflow: hidden; }
+html[data-lcc] .box__top { padding-top: 1.6rem; }
+html[data-lcc] .box__pad { padding: 1.6rem 2rem; }
+
+/* page-menu (settings, profile sub-pages, etc.) */
+html[data-lcc] .page-menu__menu { padding: .5rem 0; }
+html[data-lcc] .subnav a,
+html[data-lcc] .page-menu__menu a {
+  color: var(--lcc-text) !important;
+  border-radius: var(--lcc-radius);
+  margin: 1px .5rem;
+  border-inline-start: 0 !important;
+  font-weight: 600;
+}
+html[data-lcc] .subnav a:hover,
+html[data-lcc] .page-menu__menu a:hover { background: var(--lcc-raised) !important; color: #fff !important; }
+html[data-lcc] .subnav a.active,
+html[data-lcc] .page-menu__menu a.active {
+  background: var(--lcc-raised) !important;
+  color: #fff !important;
+  box-shadow: inset 3px 0 0 var(--lcc-green);
+}
+
+/* ---------- buttons -------------------------------------------------- */
+html[data-lcc] .button:not(.button-empty):not(.button-metal):not(.button-red):not(.button-thin):not(.text-button),
+html[data-lcc] button.button-green,
+html[data-lcc] .button.button-green,
+html[data-lcc] .form-actions .submit,
+html[data-lcc] .form-actions button[type=submit] {
+  background: var(--lcc-green) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: var(--lcc-radius) !important;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .22) !important;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+  font-weight: 800 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  padding-bottom: calc(.6em + 2px);
+  transition: background .1s, filter .1s;
+}
+html[data-lcc] .button:not(.button-empty):not(.button-metal):not(.button-red):not(.button-thin):not(.text-button):hover,
+html[data-lcc] .button.button-green:hover { background: var(--lcc-green-hover) !important; }
+html[data-lcc] .button:not(.button-empty):not(.button-metal):not(.button-red):not(.button-thin):not(.text-button):active { box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .22) !important; transform: translateY(1px); }
+
+html[data-lcc] .button.button-metal,
+html[data-lcc] .button.button-thin,
+html[data-lcc] .button.button-empty:not(.text):not(.disabled) {
+  background: var(--lcc-raised) !important;
+  color: #e6e5e4 !important;
+  border: 0 !important;
+  border-radius: var(--lcc-radius) !important;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25) !important;
+  text-shadow: none !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+}
+html[data-lcc] .button.button-metal:hover,
+html[data-lcc] .button.button-thin:hover,
+html[data-lcc] .button.button-empty:not(.text):not(.disabled):hover { background: var(--lcc-raised-hover) !important; color: #fff !important; }
+html[data-lcc] .button.button-red { background: var(--lcc-red) !important; color: #fff !important; border-radius: var(--lcc-radius) !important; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25) !important; }
+html[data-lcc] .button.disabled, html[data-lcc] .button[disabled] { opacity: .45; }
+
+/* lichess flat icon buttons */
+html[data-lcc] .fbt { border-radius: var(--lcc-radius); color: var(--lcc-text-dim); }
+html[data-lcc] .fbt:hover:not(.disabled):not([disabled]) { background: var(--lcc-raised) !important; color: #fff !important; }
+html[data-lcc] .fbt.active, html[data-lcc] .fbt.glowing { background: var(--lcc-green) !important; color: #fff !important; }
+
+/* ---------- forms ---------------------------------------------------- */
+html[data-lcc] input:not([type=checkbox]):not([type=radio]):not([type=range]),
+html[data-lcc] textarea,
+html[data-lcc] select,
+html[data-lcc] .form-control {
+  background: var(--lcc-panel-dark) !important;
+  color: #e6e5e4 !important;
+  border: 1px solid #3c3a37 !important;
+  border-radius: var(--lcc-radius) !important;
+}
+html[data-lcc] input:not([type=checkbox]):not([type=radio]):focus,
+html[data-lcc] textarea:focus,
+html[data-lcc] select:focus { border-color: var(--lcc-green) !important; outline: none; box-shadow: 0 0 0 2px rgba(129, 182, 76, .25) !important; }
+html[data-lcc] .cmn-toggle + label { background: #4b4845 !important; }
+html[data-lcc] .cmn-toggle:checked + label { background: var(--lcc-green) !important; }
+html[data-lcc] input[type=range] { accent-color: var(--lcc-green); }
+html[data-lcc] input[type=checkbox], html[data-lcc] input[type=radio] { accent-color: var(--lcc-green); }
+
+/* ---------- tabs ----------------------------------------------------- */
+html[data-lcc] .tabs-horiz { border-bottom: 1px solid var(--lcc-line) !important; gap: 2px; }
+html[data-lcc] .tabs-horiz > *, html[data-lcc] .tabs-horiz span {
+  color: var(--lcc-text-dim) !important;
+  font-weight: 700;
+  border-bottom: 3px solid transparent !important;
+  text-transform: none;
+}
+html[data-lcc] .tabs-horiz > *:hover { color: #fff !important; }
+html[data-lcc] .tabs-horiz > .active, html[data-lcc] .tabs-horiz span.active {
+  color: #fff !important;
+  border-bottom-color: #fff !important;
+  background: transparent !important;
+}
+
+/* ---------- tables --------------------------------------------------- */
+html[data-lcc] table.slist,
+html[data-lcc] .slist { background: var(--lcc-panel) !important; border: 0 !important; }
+html[data-lcc] .slist thead th, html[data-lcc] .slist thead { background: var(--lcc-panel-dark) !important; color: var(--lcc-text-dim); border: 0 !important; text-transform: none; }
+html[data-lcc] .slist tbody tr:nth-child(even) td { background: var(--lcc-panel-zebra) !important; }
+html[data-lcc] .slist tbody tr:hover td { background: #34322f !important; }
+html[data-lcc] .slist td { border: 0 !important; }
+
+/* ---------- dialogs, popups, dropdowns ------------------------------- */
+html[data-lcc] dialog,
+html[data-lcc] .dialog-content,
+html[data-lcc] .modal-content,
+html[data-lcc] #modal-wrap {
+  background: var(--lcc-panel) !important;
+  border-radius: var(--lcc-radius-lg) !important;
+  border: 0 !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .55) !important;
+}
+html[data-lcc] dialog::backdrop { background: rgba(0, 0, 0, .6); }
+html[data-lcc] .site-buttons .dropdown,
+html[data-lcc] .mselect__list,
+html[data-lcc] #powerTip, html[data-lcc] #miniGame, html[data-lcc] .upt {
+  background: var(--lcc-panel) !important;
+  border: 1px solid var(--lcc-line) !important;
+  border-radius: var(--lcc-radius-lg) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .5) !important;
+}
+
+/* flash messages / notes */
+html[data-lcc] .flash { border-radius: var(--lcc-radius); }
+
+/* chat */
+html[data-lcc] .mchat__tabs { background: var(--lcc-panel-dark) !important; border-radius: var(--lcc-radius-lg) var(--lcc-radius-lg) 0 0; }
+html[data-lcc] .mchat__tab.mchat__tab-active, html[data-lcc] .mchat__tab:hover { background: var(--lcc-panel) !important; color: #fff !important; }
+html[data-lcc] .mchat__say { border-top: 1px solid var(--lcc-line) !important; border-radius: 0 0 var(--lcc-radius-lg) var(--lcc-radius-lg) !important; }
+
+/* user links + ratings */
+html[data-lcc] .user-link { color: #e6e5e4; font-weight: 600; }
+html[data-lcc] .utitle { color: #ffffff !important; background: #7c2929; border-radius: 3px; padding: 0 3px; font-size: .82em; font-weight: 800; margin-inline-end: 4px; }
+html[data-lcc] .utitle[data-bot] { background: #7a3fb0; }
+
+/* mini boards keep chess.com colors too */
+html[data-lcc] .mini-game, html[data-lcc] .mini-board { border-radius: var(--lcc-radius); overflow: hidden; }
+
+/* footer clutter */
+html[data-lcc] .lobby__about, html[data-lcc] #main-wrap ~ footer { opacity: .8; }

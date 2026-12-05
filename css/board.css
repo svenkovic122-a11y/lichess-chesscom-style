@@ -1,0 +1,101 @@
+/* =====================================================================
+   Board: chess.com-style squares, coordinates, highlights, move hints
+   Colors come from early.js (--lcc-board-img / --lcc-sq-light / --lcc-sq-dark)
+   ===================================================================== */
+
+html[data-lcc][data-lcc-board] .is2d cg-board::before,
+html[data-lcc][data-lcc-board] .is2d .cg-wrap cg-board::before {
+  background-image: var(--lcc-board-img) !important;
+  background-size: 100% 100% !important;
+  filter: none !important;
+}
+/* mini boards (TV, lobby puzzle, game lists) use cg-board too */
+html[data-lcc][data-lcc-board] .mini-board cg-board::before,
+html[data-lcc][data-lcc-board] .mini-game cg-board::before {
+  background-image: var(--lcc-board-img) !important;
+  background-size: 100% 100% !important;
+}
+
+html[data-lcc][data-lcc-board] .is2d coords {
+  ---cg-ccw: var(--lcc-sq-light) !important;
+  ---cg-ccb: var(--lcc-sq-dark) !important;
+}
+html[data-lcc] .is2d coords { font-weight: 700 !important; font-family: var(--lcc-font) !important; }
+html[data-lcc] body.coords-in .is2d coords coord { font-size: max(10px, calc(var(---cg-width, 600px) / 44)) !important; opacity: 1 !important; line-height: 1 !important; }
+
+/* chess.com placement: ranks in the top-left corner of the left file,
+   files in the bottom-right corner of the bottom rank. The bottom-left
+   square is always dark, so colour by on-screen position. */
+html[data-lcc] body.coords-in .is2d coords.ranks {
+  left: 0 !important; right: auto !important; top: 0 !important; bottom: 0 !important;
+  width: 12.5% !important; height: 100% !important;
+}
+html[data-lcc] body.coords-in .is2d coords.ranks coord {
+  text-align: left !important; padding: max(2px, calc(var(---cg-width, 600px) / 220)) 0 0 max(3px, calc(var(---cg-width, 600px) / 160)) !important;
+  transform: none !important;
+}
+html[data-lcc] body.coords-in .is2d coords.files {
+  left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important;
+  height: 12.5% !important; align-items: flex-end !important; text-transform: lowercase;
+}
+html[data-lcc] body.coords-in .is2d coords.files coord {
+  text-align: right !important; padding: 0 max(3px, calc(var(---cg-width, 600px) / 170)) max(2px, calc(var(---cg-width, 600px) / 220)) 0 !important;
+  transform: none !important; align-self: flex-end;
+}
+html[data-lcc][data-lcc-board] body.coords-in .orientation-white coords coord:nth-child(odd),
+html[data-lcc][data-lcc-board] body.coords-in .orientation-black coords coord:nth-child(even) { color: var(--lcc-sq-light) !important; }
+html[data-lcc][data-lcc-board] body.coords-in .orientation-white coords coord:nth-child(even),
+html[data-lcc][data-lcc-board] body.coords-in .orientation-black coords coord:nth-child(odd) { color: var(--lcc-sq-dark) !important; }
+
+/* last move + selection: chess.com yellow */
+html[data-lcc] cg-board square.last-move { background-color: rgba(255, 255, 51, .5) !important; }
+html[data-lcc] cg-board square.selected { background-color: rgba(255, 255, 51, .5) !important; }
+html[data-lcc] cg-board square.current-premove { background-color: rgba(84, 140, 191, .55) !important; }
+
+/* legal move dots + capture rings */
+html[data-lcc][data-lcc-hints="dots"] cg-board square.move-dest {
+  background: radial-gradient(rgba(0, 0, 0, .14) 18%, transparent 19%) !important;
+}
+html[data-lcc][data-lcc-hints="dots"] cg-board square.move-dest:hover {
+  background: rgba(255, 255, 255, .22) !important;
+  box-shadow: inset 0 0 0 calc(var(---cg-width, 600px) / 160) rgba(255, 255, 255, .75);
+}
+html[data-lcc][data-lcc-hints="dots"] cg-board square.move-dest.oc,
+html[data-lcc][data-lcc-hints="dots"] cg-board square.oc.move-dest {
+  background: radial-gradient(transparent 0, transparent 79%, rgba(0, 0, 0, .14) 80%) !important;
+}
+html[data-lcc][data-lcc-hints="dots"] cg-board square.premove-dest {
+  background: radial-gradient(rgba(20, 30, 85, .22) 18%, transparent 19%) !important;
+}
+html[data-lcc][data-lcc-hints="dots"] cg-board square.premove-dest.oc {
+  background: radial-gradient(transparent 0, transparent 79%, rgba(20, 30, 85, .22) 80%) !important;
+}
+
+/* king in check */
+html[data-lcc] cg-board square.check {
+  background: radial-gradient(ellipse at center, rgba(255, 0, 0, 1) 0%, rgba(231, 0, 0, 1) 25%, rgba(169, 0, 0, 0) 89%, rgba(158, 0, 0, 0) 100%) !important;
+}
+
+/* dragged piece shadow, like chess.com */
+html[data-lcc] cg-board piece.dragging { filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
+html[data-lcc] cg-board square.move-dest.drag-over, html[data-lcc] cg-board .drag-over { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .65); }
+
+/* board frame */
+html[data-lcc] .main-board .cg-wrap,
+html[data-lcc] .main-board cg-container { border-radius: 3px; }
+html[data-lcc] .main-board cg-board { border-radius: 3px; overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+html[data-lcc][data-lcc-board] body:not(.simple-board) cg-board piece,
+html[data-lcc][data-lcc-board] body:not(.simple-board) cg-board square { filter: none !important; }
+
+/* arrows: chess.com orange for the primary (green) brush */
+html[data-lcc] .cg-shapes line[stroke="#15781B"],
+html[data-lcc] .cg-shapes line[stroke="#15781b"] { stroke: #ffaa00 !important; opacity: .85; }
+html[data-lcc] .cg-shapes circle[stroke="#15781B"],
+html[data-lcc] .cg-shapes circle[stroke="#15781b"] { stroke: #ffaa00 !important; }
+html[data-lcc] .cg-shapes marker[id*="green"] path,
+html[data-lcc] .cg-shapes marker[id*="-g"] path { fill: #ffaa00 !important; }
+
+/* promotion picker */
+html[data-lcc] #promotion-choice { background: rgba(38, 37, 34, .75) !important; }
+html[data-lcc] #promotion-choice square { background: #fff !important; border-radius: 50%; box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+html[data-lcc] #promotion-choice square:hover { background: var(--lcc-green) !important; border-radius: 6px; }

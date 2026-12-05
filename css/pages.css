@@ -1,0 +1,465 @@
+/* =====================================================================
+   Page layouts: home/play, live game, puzzles, analysis, learn & misc.
+   Board size vars are recomputed so the sidebar and the missing top bar
+   are accounted for.
+   ===================================================================== */
+
+@media (min-width: 800px) {
+  html[data-lcc] body {
+    --lcc-avail-w: calc(100vw - var(--lcc-nav-w) - 2 * var(---main-margin, 0px) - 34px);
+    ---col2-uniboard-width: calc(min(calc(var(--lcc-avail-w) - var(---block-gap) - 300px), calc(100vh - 34px)) * var(---board-scale, 1)) !important;
+    ---col3-uniboard-width: calc(min(calc(var(--lcc-avail-w) - var(---col3-uniboard-side-min, 250px) - 2 * var(---block-gap) - 300px), calc(100vh - 34px)) * var(---board-scale, 1)) !important;
+  }
+}
+
+/* =====================================================================
+   HOME / PLAY
+   ===================================================================== */
+html[data-lcc] main.lobby { gap: 18px; }
+
+/* our Play panel (see play.js) */
+.lcc-play {
+  grid-area: lccplay;
+  background: var(--lcc-panel);
+  border-radius: 12px;
+  padding: 18px;
+  font-family: var(--lcc-font);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+}
+.lcc-play__head { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+.lcc-play__head svg { width: 30px; height: 30px; color: var(--lcc-green); }
+.lcc-play__head small { margin-left: auto; font-size: 13px; color: var(--lcc-text-dim); font-weight: 600; }
+.lcc-play__head small b { color: #fff; }
+
+.lcc-tc {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  height: 52px; border-radius: 8px; cursor: pointer;
+  background: var(--lcc-raised); color: #fff; font-weight: 800; font-size: 17px;
+  border: 0; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25); font-family: inherit; width: 100%;
+}
+.lcc-tc:hover { background: var(--lcc-raised-hover); }
+.lcc-tc svg { width: 22px; height: 22px; }
+.lcc-tc .chev { margin-left: 4px; transition: transform .15s; width: 16px; height: 16px; }
+.lcc-tc[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+.lcc-tcs { display: none; gap: 14px; padding: 4px 2px 6px; }
+.lcc-tcs.on { display: grid; }
+.lcc-tcs h5 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 14px; color: #fff; font-weight: 800; }
+.lcc-tcs h5 svg { width: 18px; height: 18px; }
+.lcc-tcs h5[data-c="bullet"] svg { color: #e3aa24; }
+.lcc-tcs h5[data-c="blitz"] svg { color: #f1c40f; }
+.lcc-tcs h5[data-c="rapid"] svg { color: #81b64c; }
+.lcc-tcs h5[data-c="classical"] svg { color: #d4a373; }
+.lcc-tcs .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lcc-tcs button {
+  height: 40px; border-radius: 6px; border: 0; cursor: pointer;
+  background: var(--lcc-raised); color: #dcdbda; font: 700 15px var(--lcc-font);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .22);
+}
+.lcc-tcs button:hover { background: var(--lcc-raised-hover); color: #fff; }
+.lcc-tcs button.sel { background: #fff; color: #262421; box-shadow: inset 0 0 0 2px var(--lcc-green), inset 0 -3px 0 rgba(0, 0, 0, .12); }
+
+.lcc-go {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  height: 72px; border: 0; border-radius: 10px; cursor: pointer; width: 100%;
+  background: var(--lcc-green); color: #fff; font: 800 28px var(--lcc-font);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .22);
+  transition: background .1s;
+}
+.lcc-go:hover { background: var(--lcc-green-hover); }
+.lcc-go:active { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .22); transform: translateY(2px); }
+.lcc-go.seeking { background: var(--lcc-raised); font-size: 20px; text-shadow: none; }
+.lcc-go.seeking::after { content: ""; display: inline-block; width: 18px; height: 18px; margin-left: 12px; vertical-align: -2px; border: 3px solid #81b64c; border-right-color: transparent; border-radius: 50%; animation: lcc-spin .8s linear infinite; }
+@keyframes lcc-spin { to { transform: rotate(360deg); } }
+
+.lcc-acts { display: grid; gap: 8px; }
+.lcc-acts button, .lcc-acts a {
+  display: flex; align-items: center; gap: 14px; height: 54px; padding: 0 16px;
+  border-radius: 8px; border: 0; cursor: pointer; text-align: left; width: 100%;
+  background: var(--lcc-panel-zebra); color: #fff !important; font: 800 16px var(--lcc-font); text-decoration: none !important;
+}
+.lcc-acts button:hover, .lcc-acts a:hover { background: var(--lcc-raised); }
+.lcc-acts svg { width: 30px; height: 30px; flex: 0 0 30px; color: #c3c2c1; }
+.lcc-acts span { display: flex; flex-direction: column; }
+.lcc-acts small { color: var(--lcc-text-dim); font-weight: 600; font-size: 12.5px; }
+
+.lcc-play__foot { display: flex; justify-content: center; gap: 18px; letter-spacing: .02em; color: var(--lcc-text-dim); font-size: 13px; font-weight: 600; padding: 2px 4px 0; }
+.lcc-play__foot a { color: var(--lcc-text-dim) !important; }
+.lcc-play__foot a:hover { color: #fff !important; }
+.lcc-play__foot b { color: #fff; }
+
+/* the lichess pieces of the lobby we fold into our own panel */
+html[data-lcc] main.lobby.lcc-has-play .lobby__start,
+html[data-lcc] main.lobby.lcc-has-play .lobby__counters { display: none !important; }
+html[data-lcc] main.lobby.lcc-has-play .lobby__table:not(:has(> :not(.lobby__start):not(.lobby__counters))) { display: none !important; }
+
+/* lichess lobby app (quick pairing grid / lobby list / correspondence) */
+html[data-lcc] .lobby__app { background: var(--lcc-panel); border-radius: 12px; overflow: hidden; }
+html[data-lcc] .lobby__app .tabs-horiz { background: var(--lcc-panel-dark); padding: 0 8px; }
+html[data-lcc] .lpools { gap: 8px !important; padding: 10px !important; background: transparent !important; }
+html[data-lcc] .lpool {
+  background: var(--lcc-raised) !important; border-radius: 8px !important; border: 0 !important;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25) !important; color: #fff !important;
+}
+html[data-lcc] .lpool:hover { background: var(--lcc-raised-hover) !important; }
+html[data-lcc] .lpool .clock { font-weight: 800 !important; color: #fff; }
+html[data-lcc] .lpool .perf { color: var(--lcc-text-dim); }
+html[data-lcc] .lpool.active, html[data-lcc] .lpool:has(.spinner) { background: #fff !important; color: #262421 !important; }
+
+html[data-lcc] .lobby__tv, html[data-lcc] .lobby__puzzle {
+  background: var(--lcc-panel); border-radius: 12px; padding: 12px; overflow: hidden;
+}
+html[data-lcc] .lobby__support-link { color: #fff !important; font-weight: 800; }
+html[data-lcc] .lobby__blog .ublog-post-card { background: var(--lcc-panel) !important; border-radius: 10px !important; border: 0 !important; }
+html[data-lcc] .lobby__feed .daily-feed__update { border-color: var(--lcc-line) !important; }
+html[data-lcc] .lobby__side .lobby__streams, html[data-lcc] .lobby__side .lobby__spotlights > a { background: var(--lcc-panel); border-radius: 10px; }
+
+/* chess.com "Play" screen: big board with player bars on the left, Play panel on the right.
+   Lichess's quick-pairing grid stays mounted (off-screen) because the Play button drives it;
+   the panel's "Lobby" tab brings lichess's lobby (seeks, correspondence, ongoing games) back. */
+.lcc-hb { grid-area: lccboard; display: none; }
+.lcc-play__tabs { display: none; }
+@media (min-width: 1000px) {
+  html[data-lcc] main.lobby.lcc-has-play {
+    --lcc-panel-w: clamp(340px, 28vw, 440px);
+    --lcc-hb: min(calc(100vh - 2 * 46px - 34px), calc(var(--lcc-avail-w) - var(--lcc-panel-w) - 40px));
+    grid-template-columns: var(--lcc-hb) var(--lcc-panel-w) !important;
+    grid-template-rows: auto !important;
+    grid-template-areas:
+      "lccboard lccplay"
+      "app      app"
+      "puzzle   tv" !important;
+    justify-content: center !important;
+    align-items: start;
+    column-gap: 24px !important; row-gap: 24px !important;
+  }
+  html[data-lcc] main.lobby.lcc-has-play > :not(.lcc-hb):not(.lcc-play):not(.lobby__app):not(.lobby__puzzle):not(.lobby__tv) { display: none !important; }
+  html[data-lcc] main.lobby.lcc-has-play:not(.lcc-show-app) .lobby__app {
+    position: absolute !important; left: -10000px !important; top: 0 !important; width: 600px !important; visibility: hidden !important;
+  }
+  html[data-lcc] main.lobby.lcc-has-play .lobby__puzzle, html[data-lcc] main.lobby.lcc-has-play .lobby__tv { max-width: 420px; justify-self: center; width: 100%; }
+  .lcc-hb { display: grid; grid-template-rows: 46px var(--lcc-hb) 46px; width: var(--lcc-hb); }
+  .lcc-play { height: calc(var(--lcc-hb) + 2 * 46px); padding: 0 !important; gap: 0 !important; grid-template-rows: auto 1fr auto; overflow: hidden; }
+  .lcc-play__tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--lcc-panel-dark); }
+  .lcc-play__tabs > * {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 60px;
+    background: none; border: 0; cursor: pointer; color: var(--lcc-text-dim) !important; font: 700 13px var(--lcc-font); text-decoration: none !important;
+  }
+  .lcc-play__tabs svg { width: 22px; height: 22px; }
+  .lcc-play__tabs > :hover { color: #fff !important; }
+  .lcc-play__tabs > .on { background: var(--lcc-panel); color: #fff !important; }
+  .lcc-play__body { display: grid; gap: 12px; align-content: start; padding: 18px; overflow: auto; }
+  .lcc-play__foot { padding: 12px 18px !important; border-top: 1px solid var(--lcc-line); }
+}
+.lcc-hb__bar { display: flex; align-items: center; gap: 10px; color: #fff; font: 700 15px var(--lcc-font); }
+.lcc-hb__bar svg { width: 36px; height: 36px; flex: 0 0 36px; }
+.lcc-hb__clock {
+  margin-left: auto; min-width: 120px; height: 38px; padding: 0 12px; border-radius: 4px;
+  display: flex; align-items: center; justify-content: flex-end;
+  background: #989795; color: #4b4847; font: 800 24px/1 var(--lcc-font); font-variant-numeric: tabular-nums;
+}
+.lcc-hb__bar:first-child .lcc-hb__clock { background: #262421; color: #8b8987; }
+.lcc-hb__board {
+  display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+  width: var(--lcc-hb); height: var(--lcc-hb); border-radius: 3px; overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+.lcc-hb__board i { position: relative; background: var(--lcc-sq-light, #ebecd0); }
+.lcc-hb__board i.d { background: var(--lcc-sq-dark, #739552); }
+.lcc-hb__board b { position: absolute; inset: 0; background: center / 100% no-repeat; }
+.lcc-hb__board em {
+  position: absolute; font: 700 max(10px, calc(var(--lcc-hb) / 44))/1 var(--lcc-font); font-style: normal;
+  color: var(--lcc-sq-dark, #739552);
+}
+.lcc-hb__board i.d em { color: var(--lcc-sq-light, #ebecd0); }
+.lcc-hb__board em.rk { left: 4%; top: 4%; }
+.lcc-hb__board em.fl { right: 5%; bottom: 3%; }
+.lcc-hb__board .white.king   { background-image: var(---white-king,   url(/assets/piece/cburnett/wK.svg)); }
+.lcc-hb__board .white.queen  { background-image: var(---white-queen,  url(/assets/piece/cburnett/wQ.svg)); }
+.lcc-hb__board .white.rook   { background-image: var(---white-rook,   url(/assets/piece/cburnett/wR.svg)); }
+.lcc-hb__board .white.bishop { background-image: var(---white-bishop, url(/assets/piece/cburnett/wB.svg)); }
+.lcc-hb__board .white.knight { background-image: var(---white-knight, url(/assets/piece/cburnett/wN.svg)); }
+.lcc-hb__board .white.pawn   { background-image: var(---white-pawn,   url(/assets/piece/cburnett/wP.svg)); }
+.lcc-hb__board .black.king   { background-image: var(---black-king,   url(/assets/piece/cburnett/bK.svg)); }
+.lcc-hb__board .black.queen  { background-image: var(---black-queen,  url(/assets/piece/cburnett/bQ.svg)); }
+.lcc-hb__board .black.rook   { background-image: var(---black-rook,   url(/assets/piece/cburnett/bR.svg)); }
+.lcc-hb__board .black.bishop { background-image: var(---black-bishop, url(/assets/piece/cburnett/bB.svg)); }
+.lcc-hb__board .black.knight { background-image: var(---black-knight, url(/assets/piece/cburnett/bN.svg)); }
+.lcc-hb__board .black.pawn   { background-image: var(---black-pawn,   url(/assets/piece/cburnett/bP.svg)); }
+@media (max-width: 999.98px) {
+  html[data-lcc] main.lobby.lcc-has-play { grid-template-areas: "lccplay" "app" "puzzle" "tv" "side" "table" "blog" "feed" "support" "tours" "timeline" "about" !important; grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* =====================================================================
+   LIVE GAME (round): chess.com player bars above/below the board,
+   clocks inside the bars, right-hand panel with moves + controls.
+   ===================================================================== */
+@media (min-width: 800px) and (orientation: landscape), (min-width: 1000px) {
+  html[data-lcc] main.round {
+    --lcc-bar: 54px;
+    --lcc-panel-w: clamp(280px, 26vw, 380px);
+    --lcc-board: min(calc(100vh - 2 * var(--lcc-bar) - 36px), calc(var(--lcc-avail-w) - var(--lcc-panel-w) - 20px));
+  }
+  html[data-lcc] main.round .round__app {
+    grid-template-columns: var(--lcc-board) var(--lcc-panel-w) !important;
+    grid-template-rows: var(--lcc-bar) auto minmax(0, 1fr) auto auto auto var(--lcc-bar) !important;
+    grid-template-areas:
+      "user-top voice"
+      "board    expi-top"
+      "board    moves"
+      "board    controls"
+      "board    expi-bot"
+      "board    kb-move"
+      "user-bot ." !important;
+    column-gap: 16px !important;
+    row-gap: 0 !important;
+  }
+  html[data-lcc] main.round .round__app__board { margin: 4px 0; }
+  html[data-lcc] main.round .round__app__table {
+    grid-area: 1 / 2 / 8 / 3 !important;
+    background: var(--lcc-panel) !important;
+    border-radius: 10px !important;
+    border: 0 !important;
+  }
+  /* player bars */
+  html[data-lcc] main.round .ruser-top { grid-area: user-top !important; align-self: start; margin-top: 6px; }
+  html[data-lcc] main.round .ruser-bottom { grid-area: user-bot !important; align-self: start; margin-top: 6px; }
+  html[data-lcc] main.round .material-top { grid-area: user-top !important; align-self: end; margin: 0 0 4px 48px !important; height: 18px; }
+  html[data-lcc] main.round .material-bottom { grid-area: user-bot !important; align-self: end; margin: 0 0 4px 48px !important; height: 18px; }
+  html[data-lcc] main.round .rclock-top { grid-area: user-top !important; justify-self: end; align-self: center; margin: 0 !important; }
+  html[data-lcc] main.round .rclock-bottom { grid-area: user-bot !important; justify-self: end; align-self: center; margin: 0 !important; }
+  html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) { grid-area: moves !important; margin: 0 !important; }
+  html[data-lcc] main.round .rcontrols { grid-area: controls !important; }
+
+  /* three columns: game info + chat to the right of the panel */
+  html[data-lcc] main.round {
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    grid-template-areas: "app side" "under uchat" !important;
+    align-items: start;
+  }
+  html[data-lcc] main.round .round__side { max-width: 340px; }
+}
+@media (max-width: 1259.98px) {
+  html[data-lcc] main.round { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "app" "under" "side" "uchat" !important; }
+  html[data-lcc] main.round .round__side { max-width: none; }
+}
+
+/* player bar content */
+html[data-lcc] .round__app .ruser {
+  position: relative; padding-left: 48px !important; min-height: 40px;
+  display: flex !important; align-items: center; gap: 6px; font-size: 15px;
+  background: none !important; border: 0 !important;
+}
+html[data-lcc] .round__app .ruser::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 4px;
+  background: #5c5a57 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path fill='%23a9a8a6' d='M20 8a5 5 0 0 1 3.4 8.7c2.3 1.1 3.9 3.2 4.1 5.8H12.5c.2-2.6 1.8-4.7 4.1-5.8A5 5 0 0 1 20 8zm-6 16h12l1.6 6.5H12.4zM9.5 32h21v2.5h-21z'/></svg>") center/100% no-repeat;
+}
+html[data-lcc] .round__app .ruser { padding-right: 150px !important; }
+html[data-lcc] .round__app .ruser .user-link { color: #fff !important; font-weight: 700; flex: 0 1 auto !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-lcc] .round__app .ruser rating { color: var(--lcc-text-dim); font-weight: 500; margin: 0 !important; flex: 0 0 auto; position: static !important; }
+html[data-lcc] .round__app .ruser rating::before { content: "("; }
+html[data-lcc] .round__app .ruser rating::after { content: ")"; }
+html[data-lcc] .round__app .ruser .line { display: none; }
+html[data-lcc] .round__app .material { opacity: .85; }
+html[data-lcc] .round__app .material score { color: var(--lcc-text-dim); font-weight: 700; }
+
+/* clocks */
+html[data-lcc] .rclock { display: flex !important; align-items: center; gap: 6px; }
+html[data-lcc] .rclock .bar { display: none !important; }
+html[data-lcc] .rclock .time {
+  font-family: var(--lcc-font) !important; font-variant-numeric: tabular-nums;
+  font-size: 26px !important; font-weight: 700 !important; line-height: 44px !important; height: 44px;
+  min-width: 128px; padding: 0 14px !important; justify-content: flex-end;
+  border-radius: 4px; box-sizing: border-box; z-index: auto !important;
+}
+html[data-lcc] .rclock-white .time { background: #989795 !important; color: #3d3b38 !important; }
+html[data-lcc] .rclock-black .time { background: #2b2926 !important; color: #8b8987 !important; }
+html[data-lcc] .rclock-white.running .time { background: #fff !important; color: #262421 !important; }
+html[data-lcc] .rclock-black.running .time { background: #21201d !important; color: #fff !important; box-shadow: inset 0 0 0 1px #5c5a57; }
+html[data-lcc] .rclock.running .time::before { content: ""; width: 14px; height: 14px; margin-right: auto; align-self: center; border-radius: 50%;
+  background: conic-gradient(currentColor 0 25%, transparent 0) ; opacity: .5; animation: lcc-spin 1s steps(4) infinite; }
+html[data-lcc] .rclock.emerg .time, html[data-lcc] .rclock.outoftime .time { background: #b33430 !important; color: #fff !important; }
+html[data-lcc] .rclock .time sep { opacity: 1; }
+html[data-lcc] .rclock .berserk_alert, html[data-lcc] .rclock .moretime { color: var(--lcc-text-dim); }
+
+/* move list (lichess randomises its tag names here, so target by structure) */
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) {
+  display: flex !important; flex-direction: column; min-height: 0; overflow: hidden; background: none !important; border: 0 !important;
+}
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child {
+  flex: 1 1 auto; overflow-y: auto; align-content: flex-start;
+  display: flex !important; flex-wrap: wrap; background: none !important; padding: 4px 0;
+  font-size: 15px;
+}
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) {
+  order: 2; display: flex; justify-content: space-between; gap: 4px; padding: 6px 8px;
+  background: var(--lcc-panel-dark) !important; border: 0 !important; border-top: 1px solid var(--lcc-line) !important;
+}
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) .fbt {
+  flex: 1 1 0; height: 34px; border-radius: 6px; background: var(--lcc-raised) !important; color: #dcdbda !important;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .25);
+}
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) .fbt:hover { background: var(--lcc-raised-hover) !important; color: #fff !important; }
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) .fbt[disabled] { opacity: .4; }
+
+/* index cells / move cells: lichess lays them out 1/6 + 5/12 + 5/12 per row */
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > * {
+  border: 0 !important; background: none !important; color: #dcdbda !important; font-weight: 600 !important; line-height: 30px !important;
+}
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > *:not([class]):empty { display: none; }
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > [class] {
+  color: #fff !important; font-weight: 800 !important;
+}
+
+/* game controls: resign / draw / takeback */
+html[data-lcc] .rcontrols { padding: 8px !important; }
+html[data-lcc] .rcontrols .ricons { display: flex; gap: 6px; justify-content: center; }
+html[data-lcc] .rcontrols .ricons .fbt {
+  flex: 1 1 0; height: 40px; border-radius: 6px; background: var(--lcc-raised) !important; color: #dcdbda !important;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25);
+}
+html[data-lcc] .rcontrols .ricons .fbt:hover { background: var(--lcc-raised-hover) !important; color: #fff !important; }
+html[data-lcc] .rcontrols .follow-up .fbt, html[data-lcc] .rcontrols .follow-up .button {
+  border-radius: 8px !important; height: 44px; font-weight: 800 !important;
+}
+html[data-lcc] .rcontrols .follow-up .fbt { background: var(--lcc-raised) !important; color: #fff !important; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25); margin: 4px 0; }
+html[data-lcc] .rcontrols .follow-up .fbt:hover { background: var(--lcc-raised-hover) !important; }
+html[data-lcc] .rcontrols .follow-up .fbt.rematch, html[data-lcc] .rcontrols .follow-up .rematch { background: var(--lcc-green) !important; color: #fff !important; font-size: 17px; }
+html[data-lcc] .rcontrols .follow-up .fbt.rematch:hover { background: var(--lcc-green-hover) !important; }
+html[data-lcc] .rcontrols .negotiation, html[data-lcc] .rcontrols .question { background: var(--lcc-panel-dark); border-radius: 8px; padding: 8px; }
+html[data-lcc] .lcc-review-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px; margin: 6px 8px 4px;
+  background: var(--lcc-green); color: #fff !important; border-radius: 8px; font: 800 17px var(--lcc-font);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .22); text-decoration: none !important;
+}
+html[data-lcc] .lcc-review-btn:hover { background: var(--lcc-green-hover); }
+html[data-lcc] .lcc-review-btn svg { width: 24px; height: 24px; }
+
+html[data-lcc] .round__side .game__meta { padding: 14px !important; }
+html[data-lcc] .crosstable { overflow: hidden; }
+html[data-lcc] .crosstable povs { border: 0 !important; }
+html[data-lcc] .crosstable .win { color: var(--lcc-green) !important; }
+
+/* =====================================================================
+   PUZZLES
+   ===================================================================== */
+html[data-lcc] .puzzle__side__metas, html[data-lcc] .puzzle__side__user, html[data-lcc] .puzzle__side__config, html[data-lcc] .puzzle__side__theme { padding: 14px 16px !important; }
+html[data-lcc] .puzzle__tools { background: var(--lcc-panel) !important; border-radius: 10px; overflow: hidden; border: 0 !important; }
+html[data-lcc] .puzzle__moves { background: var(--lcc-panel) !important; }
+
+/* the feedback box becomes chess.com's big turn banner */
+html[data-lcc] .puzzle__feedback {
+  background: var(--lcc-panel-dark) !important; border: 0 !important; border-top: 1px solid var(--lcc-line) !important;
+  padding: 0 !important; min-height: 0 !important;
+}
+html[data-lcc] .puzzle__feedback.play .player,
+html[data-lcc] .puzzle__feedback .player {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px; margin: 0 !important;
+}
+html[data-lcc] .puzzle__feedback .no-square { width: 44px; height: 44px; border-radius: 6px; flex: 0 0 44px; }
+html[data-lcc] .puzzle__feedback .instruction strong { display: block; font-size: 20px !important; font-weight: 800; color: #fff; }
+html[data-lcc] .puzzle__feedback .instruction em { color: var(--lcc-text-dim); font-style: normal; }
+html[data-lcc] main.puzzle .cg-wrap.orientation-white ~ * .puzzle__feedback.play,
+html[data-lcc] .puzzle__feedback.play { background: var(--lcc-panel-dark) !important; }
+html[data-lcc] .puzzle__feedback.good, html[data-lcc] .puzzle__feedback .player:has(.icon) { }
+html[data-lcc] .puzzle__feedback.after, html[data-lcc] .puzzle__feedback.good { background: #2c3a22 !important; }
+html[data-lcc] .puzzle__feedback.fail { background: #4a2420 !important; }
+html[data-lcc] .puzzle__feedback .view_solution { display: flex !important; gap: 8px; padding: 0 16px 16px; flex-wrap: wrap; }
+html[data-lcc] .puzzle__feedback .view_solution .button {
+  flex: 1 1 0; height: 44px; background: var(--lcc-raised) !important; color: #fff !important; font-weight: 800 !important; font-size: 15px;
+  border-radius: 8px !important; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25) !important; text-transform: none !important;
+}
+html[data-lcc] .puzzle__feedback .view_solution .button:hover { background: var(--lcc-raised-hover) !important; }
+html[data-lcc] .puzzle__feedback .continue, html[data-lcc] .puzzle__feedback.after .half {
+  background: var(--lcc-green) !important; color: #fff !important; font-weight: 800; border-radius: 8px;
+}
+html[data-lcc] .puzzle__feedback.after .continue { margin: 12px 16px 16px; height: 52px; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .22); }
+html[data-lcc] .puzzle__feedback.after .continue:hover { background: var(--lcc-green-hover) !important; }
+html[data-lcc] .puzzle__vote { border-radius: 8px; }
+
+html[data-lcc] .puzzle__controls { background: var(--lcc-panel-dark); border-radius: 0 0 10px 10px; }
+
+/* puzzle storm / racer / streak */
+html[data-lcc] .storm__side, html[data-lcc] .racer__side, html[data-lcc] .puz-side { font-family: var(--lcc-font); }
+html[data-lcc] .storm--play .puz-side__solved__text, html[data-lcc] .puz-clock__time { font-weight: 800; }
+html[data-lcc] .storm-dashboard, html[data-lcc] .storm-play-again { border-radius: 10px; }
+html[data-lcc] .puz-side__top { background: var(--lcc-panel); border-radius: 10px; }
+
+/* puzzle themes list */
+html[data-lcc] .puzzle-themes a, html[data-lcc] .puzzle-openings a { border-radius: 8px; }
+html[data-lcc] .puzzle-themes a:hover, html[data-lcc] .puzzle-openings a:hover { background: var(--lcc-raised) !important; }
+
+/* =====================================================================
+   ANALYSIS + STUDY
+   ===================================================================== */
+html[data-lcc] .analyse__tools, html[data-lcc] .study__side, html[data-lcc] .analyse__side {
+  background: var(--lcc-panel) !important; border-radius: 10px; border: 0 !important; overflow: hidden;
+}
+html[data-lcc] .analyse__controls { background: var(--lcc-panel-dark) !important; border-radius: 0 0 10px 10px; border: 0 !important; }
+html[data-lcc] .analyse__controls .fbt { border-radius: 6px; }
+html[data-lcc] .analyse__moves { background: var(--lcc-panel) !important; }
+html[data-lcc] .ceval { background: var(--lcc-panel-dark) !important; border-bottom: 1px solid var(--lcc-line) !important; }
+html[data-lcc] .ceval pearl { color: #fff; font-weight: 800; }
+html[data-lcc] .pv_box { background: var(--lcc-panel) !important; }
+html[data-lcc] .pv_box .pv { border-color: var(--lcc-line) !important; }
+/* eval bar: lichess paints black's share (from the top) via --eval-percent */
+html[data-lcc] .eval-gauge { background: linear-gradient(to bottom, #403d39 0 var(--eval-percent, 50%), #f1f1f1 var(--eval-percent, 50%) 100%) !important; border-radius: 4px; overflow: hidden; width: 18px !important; margin-left: 2px; }
+html[data-lcc] .eval-gauge.reverse { background: linear-gradient(to top, #403d39 0 var(--eval-percent, 50%), #f1f1f1 var(--eval-percent, 50%) 100%) !important; }
+html[data-lcc] .eval-gauge tick { border-color: rgba(128, 128, 128, .35) !important; }
+html[data-lcc] .eval-gauge tick.zero { border-color: rgba(230, 162, 60, .8) !important; }
+html[data-lcc] .eval-gauge::after { display: none; }
+html[data-lcc] .pv_box .pv { font-size: 14px !important; line-height: 2.1 !important; padding-left: 8px !important; }
+html[data-lcc] .ceval pearl { font-size: 22px !important; }
+html[data-lcc] .analyse__underboard .copyables, html[data-lcc] .analyse__underboard__panels { background: var(--lcc-panel); border-radius: 10px; padding: 10px; }
+html[data-lcc] .analyse__player_strip .user-link { color: #fff !important; font-weight: 700; }
+
+/* tree view (analysis / puzzle moves): chess.com rows */
+html[data-lcc] .tview2-column > index { background: transparent !important; color: var(--lcc-text-faint) !important; border: 0 !important; font-weight: 600; }
+html[data-lcc] .tview2-column > move { font-weight: 600; color: #dcdbda; border-radius: 4px; }
+html[data-lcc] .tview2 move:hover { background: var(--lcc-raised) !important; color: #fff !important; }
+html[data-lcc] .tview2 move.active { background: #4b4845 !important; color: #fff !important; font-weight: 800; border-radius: 4px; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .3); }
+html[data-lcc] .tview2 move.current { box-shadow: inset 0 0 0 1px var(--lcc-green); }
+html[data-lcc] .tview2 interrupt { background: var(--lcc-panel-dark) !important; border: 0 !important; }
+html[data-lcc] .tview2 comment { color: var(--lcc-text-dim); }
+html[data-lcc] .tview2-column > move:nth-of-type(4n+1),
+html[data-lcc] .tview2-column > move:nth-of-type(4n+2) { }
+
+/* explorer */
+html[data-lcc] .explorer-box { background: var(--lcc-panel) !important; }
+html[data-lcc] .explorer-box table tr:nth-child(even) { background: var(--lcc-panel-zebra) !important; }
+html[data-lcc] .explorer-box .bar span.white { background: #fff !important; color: #262421 !important; }
+html[data-lcc] .explorer-box .bar span.draws { background: #8b8987 !important; color: #fff !important; }
+html[data-lcc] .explorer-box .bar span.black { background: #262421 !important; color: #fff !important; }
+
+/* =====================================================================
+   LEARN / PRACTICE / COORDINATES
+   ===================================================================== */
+html[data-lcc] .learn__side, html[data-lcc] .learn__table, html[data-lcc] .practice__side, html[data-lcc] .coord-trainer__side, html[data-lcc] .coord-trainer__table {
+  background: var(--lcc-panel) !important; border-radius: 10px;
+}
+html[data-lcc] .learn-stages .stage { border-radius: 12px !important; overflow: hidden; background: var(--lcc-panel) !important; box-shadow: none !important; }
+html[data-lcc] .learn-stages .stage:hover { background: var(--lcc-raised) !important; }
+html[data-lcc] .learn-stages .stage.done { background: #2c3a22 !important; }
+html[data-lcc] .learn-stages .stage .stage-header h3, html[data-lcc] .learn-stages h2 { color: #fff !important; font-weight: 800; }
+html[data-lcc] .learn__screen-overlay .learn__screen { background: var(--lcc-panel) !important; border-radius: 14px !important; }
+html[data-lcc] .practice__side .section h2 { color: #fff; font-weight: 800; }
+html[data-lcc] .practice__side .study { border-radius: 8px; }
+html[data-lcc] .practice__side .study:hover { background: var(--lcc-raised) !important; }
+html[data-lcc] .coord-trainer__score { color: var(--lcc-green) !important; font-weight: 800; }
+
+/* =====================================================================
+   PROFILE / LISTS / TOURNAMENTS
+   ===================================================================== */
+html[data-lcc] .user-show__header, html[data-lcc] .user-show .number-menu { background: var(--lcc-panel) !important; }
+html[data-lcc] .number-menu .nm-item { border-radius: 6px; }
+html[data-lcc] .number-menu .nm-item.active { color: #fff !important; box-shadow: inset 0 -3px 0 var(--lcc-green); }
+html[data-lcc] .game-row { border-color: var(--lcc-line) !important; }
+html[data-lcc] .game-row:hover { background: #34322f !important; }
+html[data-lcc] .tour__main, html[data-lcc] .swiss__main, html[data-lcc] .tour-chart { border-radius: 10px; }
+html[data-lcc] .tour__standing tr.me td { background: #2c3a22 !important; }
+html[data-lcc] .tour-home__schedule { border-radius: 10px; overflow: hidden; }

@@ -1,0 +1,102 @@
+/* =====================================================================
+   chess.com page structure for board pages:
+   one big board on the left, one wide panel on the right (header bar on
+   top, controls at the bottom), everything else stacked under the panel.
+   Lichess's left info column is gone.
+   ===================================================================== */
+
+/* the drag-to-resize grip on the board corner is a lichess tell */
+html[data-lcc] cg-resize { opacity: 0 !important; }
+html[data-lcc] cg-container:hover cg-resize { opacity: .35 !important; }
+
+@media (min-width: 1000px) {
+  html[data-lcc] main.analyse,
+  html[data-lcc] main.puzzle {
+    --lcc-panel-w: clamp(320px, 27vw, 440px);
+    /* chess.com boards fill the height; lichess's board-size slider is ignored here */
+    --lcc-board: min(calc(100vh - 28px), calc(var(--lcc-avail-w) - var(--lcc-panel-w) - 40px));
+    ---col3-uniboard-width: var(--lcc-board) !important;
+    ---col2-uniboard-width: var(--lcc-board) !important;
+    ---col1-uniboard-width: var(--lcc-board) !important;
+    grid-template-columns: var(--lcc-board) 24px var(--lcc-panel-w) !important;
+    justify-content: center !important;
+    column-gap: 0 !important;
+    row-gap: 0 !important;
+    align-items: start;
+  }
+  html[data-lcc] main.analyse {
+    grid-template-rows: calc(var(--lcc-board) - 52px) 52px auto auto auto auto minmax(0, 1fr) !important;
+    grid-template-areas:
+      "board   gauge tools"
+      "board   gauge controls"
+      "kb-move .     side"
+      "under   .     side"
+      "under   .     chat"
+      "under   .     round-training"
+      "under   .     uchat" !important;
+  }
+  html[data-lcc] main.puzzle {
+    grid-template-rows: calc(var(--lcc-board) - 52px) 52px auto auto minmax(0, 1fr) !important;
+    grid-template-areas:
+      "board   gauge tools"
+      "board   gauge controls"
+      "session .     side"
+      "kb-move .     side"
+      ".       .     side" !important;
+  }
+  html[data-lcc] main.analyse .analyse__tools,
+  html[data-lcc] main.puzzle .puzzle__tools { height: 100% !important; min-height: 0; border-radius: 10px 10px 0 0 !important; }
+  html[data-lcc] main.analyse .analyse__controls,
+  html[data-lcc] main.puzzle .puzzle__controls { height: 52px; align-self: stretch; border-radius: 0 0 10px 10px !important; }
+  html[data-lcc] main.analyse .analyse__side,
+  html[data-lcc] main.puzzle .puzzle__side { margin-top: 14px; width: auto !important; max-width: none !important; }
+  html[data-lcc] main.analyse .analyse__underboard,
+  html[data-lcc] main.analyse .analyse__round-training { margin-top: 14px; }
+  html[data-lcc] main.puzzle .puzzle__side { display: flex !important; flex-direction: column; gap: 12px; }
+  html[data-lcc] main.analyse .eval-gauge,
+  html[data-lcc] main.puzzle .eval-gauge { height: var(--lcc-board) !important; margin-left: 4px !important; }
+}
+
+/* ---------- panel header bar (chess.com: icon + title, centred) ---------- */
+html[data-lcc] .analyse__tools::before,
+html[data-lcc] .puzzle__tools::before {
+  content: "Analysis";
+  flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding-left: 26px;
+  background: var(--lcc-panel-dark) no-repeat calc(50% - 46px) 50% / 20px 20px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='white' stroke-width='2.6'/><path d='M15.5 15.5l5 5' stroke='white' stroke-width='2.8' stroke-linecap='round'/><path d='M7.5 12.5l2-3 2 2 2-3' fill='none' stroke='%2381b64c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  color: #fff; font: 800 18px/1 var(--lcc-font);
+  border-bottom: 1px solid rgba(0, 0, 0, .25);
+}
+html[data-lcc] .analyse__tools:has(.lcc-review)::before { content: "Game Review"; background-position: calc(50% - 62px) 50%; }
+html[data-lcc] main.study .analyse__tools::before { content: "Study"; background-position: calc(50% - 36px) 50%; }
+html[data-lcc] main.analyse.is-relay .analyse__tools::before,
+html[data-lcc] main.relay .analyse__tools::before { content: "Broadcast"; background-position: calc(50% - 56px) 50%; }
+html[data-lcc] .puzzle__tools::before {
+  content: "Puzzles";
+  background-position: calc(50% - 44px) 50%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23e6a23c' d='M10 2.5a2.5 2.5 0 0 1 2.4 3.2l-.2.8H17a1 1 0 0 1 1 1v4.3l.8-.2A2.5 2.5 0 1 1 18 16.4l-.8-.2-.2.2V21a1 1 0 0 1-1 1h-4.3l.2-.8a2.5 2.5 0 1 0-4.8 0l.2.8H4a1 1 0 0 1-1-1v-4.6l.8.2a2.5 2.5 0 1 0 0-4.8l-.8.2V7.5a1 1 0 0 1 1-1h4.2l-.2-.8A2.5 2.5 0 0 1 10 2.5z'/></svg>");
+}
+
+/* ---------- puzzle feedback as a coach speech bubble ---------- */
+html[data-lcc] .puzzle__feedback.play { padding: 18px 16px !important; }
+html[data-lcc] .puzzle__feedback.play .player { display: flex !important; align-items: flex-start !important; gap: 14px !important; }
+html[data-lcc] .puzzle__feedback.play .no-square {
+  flex: 0 0 56px !important; width: 56px !important; height: 56px !important; border-radius: 50% !important;
+  background: #3c3a37 !important; box-shadow: inset 0 0 0 3px #4b4946; overflow: hidden;
+}
+html[data-lcc] .puzzle__feedback.play .no-square piece { transform: scale(.78); }
+html[data-lcc] .puzzle__feedback.play .instruction {
+  position: relative; flex: 1; background: #fff !important; color: #312e2b !important;
+  border-radius: 10px; padding: 12px 14px; box-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+}
+html[data-lcc] .puzzle__feedback.play .instruction::before {
+  content: ""; position: absolute; left: -9px; top: 18px;
+  border: 9px solid transparent; border-left: 0; border-right-color: #fff;
+}
+html[data-lcc] .puzzle__feedback.play .instruction strong { color: #312e2b !important; font-size: 17px !important; }
+html[data-lcc] .puzzle__feedback.play .instruction em { color: #6b6966 !important; font-size: 14px; }
+
+/* the header bar already says "Game Review" */
+html[data-lcc] .analyse__tools .lcc-review__head { display: none !important; }
