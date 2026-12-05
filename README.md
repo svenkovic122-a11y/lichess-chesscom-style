@@ -6,7 +6,7 @@ A Chrome / Brave (Manifest V3) extension that makes lichess.org look and behave 
 
 ## Install
 
-1. Download this repo (**Code → Download ZIP**) and unzip it.
+1. Download `lichess-chesscom-style-v1.0.0.zip` from the [latest release](https://github.com/svenkovic122-a11y/lichess-chesscom-style/releases/latest) and unzip it.
 
 ### Load it unpacked
 
