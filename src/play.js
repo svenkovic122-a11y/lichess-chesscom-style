@@ -166,7 +166,7 @@
     const syncCounts = () => {
       const c = document.querySelectorAll('.lobby__counters a');
       if (c.length >= 2) {
-        foot.innerHTML = `<a href="/player"><b>${c[0].querySelector('strong, span')?.textContent || ''}</b> ONLINE</a><a href="/games"><b>${c[1].querySelector('strong, span')?.textContent || ''}</b> GAMES IN PLAY</a>`;
+        foot.innerHTML = `<a href="/player"><b>${c[0].querySelector('strong, span')?.textContent || ''}</b> PLAYING</a><a href="/games"><b>${c[1].querySelector('strong, span')?.textContent || ''}</b> GAMES IN PLAY</a>`;
       }
     };
     // lichess renders the counters after we run and rewrites them live; a cheap poll covers both

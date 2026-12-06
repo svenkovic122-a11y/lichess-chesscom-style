@@ -4,6 +4,8 @@
   const html = document.documentElement;
   // A data attribute, not a class: lichess rewrites <html class> after load (theme switching).
   html.setAttribute('data-lcc', '');
+  // chess.com shows three engine lines; lichess defaults to one (only if the user never chose)
+  try { if (localStorage.getItem('ceval.multipv') === null) localStorage.setItem('ceval.multipv', '3'); } catch (e) { /* storage blocked */ }
 
   const PIECES = ['king', 'queen', 'rook', 'bishop', 'knight', 'pawn'];
   const LETTER = { king: 'K', queen: 'Q', rook: 'R', bishop: 'B', knight: 'N', pawn: 'P' };

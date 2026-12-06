@@ -408,8 +408,8 @@ html[data-lcc] .ceval pearl { color: #fff; font-weight: 800; }
 html[data-lcc] .pv_box { background: var(--lcc-panel) !important; }
 html[data-lcc] .pv_box .pv { border-color: var(--lcc-line) !important; }
 /* eval bar: lichess paints black's share (from the top) via --eval-percent */
-html[data-lcc] .eval-gauge { background: linear-gradient(to bottom, #403d39 0 var(--eval-percent, 50%), #f1f1f1 var(--eval-percent, 50%) 100%) !important; border-radius: 4px; overflow: hidden; width: 18px !important; margin-left: 2px; }
-html[data-lcc] .eval-gauge.reverse { background: linear-gradient(to top, #403d39 0 var(--eval-percent, 50%), #f1f1f1 var(--eval-percent, 50%) 100%) !important; }
+html[data-lcc] .eval-gauge { background: linear-gradient(to bottom, #403d39 0 var(--eval-percent, 50%), #fff var(--eval-percent, 50%) 100%) !important; border-radius: 4px; overflow: hidden; width: 18px !important; margin-left: 2px; }
+html[data-lcc] .eval-gauge.reverse { background: linear-gradient(to top, #403d39 0 var(--eval-percent, 50%), #fff var(--eval-percent, 50%) 100%) !important; }
 html[data-lcc] .eval-gauge tick { border-color: rgba(128, 128, 128, .35) !important; }
 html[data-lcc] .eval-gauge tick.zero { border-color: rgba(230, 162, 60, .8) !important; }
 html[data-lcc] .eval-gauge::after { display: none; }

@@ -10,10 +10,61 @@ html[data-lcc] cg-resize { opacity: 0 !important; }
 html[data-lcc] cg-container:hover cg-resize { opacity: .35 !important; }
 
 @media (min-width: 1000px) {
-  html[data-lcc] main.analyse,
+  /* ---------- analysis: measured from chess.com/analysis ----------
+     eval bar 30 | 13 | board | 32 | panel 500; player bars 40px with 10px gaps;
+     panel = board + 100 (tools on top, two-row controls at the bottom) */
+  html[data-lcc] main.analyse {
+    --lcc-panel-w: clamp(340px, 30vw, 500px);
+    --lcc-board: min(calc(100vh - 135px), calc(var(--lcc-avail-w) - var(--lcc-panel-w) - 80px));
+    ---col3-uniboard-width: var(--lcc-board) !important;
+    ---col2-uniboard-width: var(--lcc-board) !important;
+    ---col1-uniboard-width: var(--lcc-board) !important;
+    grid-template-columns: 30px 13px var(--lcc-board) 32px var(--lcc-panel-w) !important;
+    grid-template-rows: 40px 10px calc(var(--lcc-board) - 70px) 70px 10px 40px auto auto auto auto minmax(0, 1fr) !important;
+    grid-template-areas:
+      ".     . ptop    . tools"
+      ".     . .       . tools"
+      "gauge . board   . tools"
+      "gauge . board   . controls"
+      ".     . .       . controls"
+      ".     . pbot    . controls"
+      ".     . kb-move . side"
+      ".     . under   . side"
+      ".     . under   . chat"
+      ".     . under   . round-training"
+      ".     . under   . uchat" !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    align-items: start;
+  }
+  html[data-lcc] main.analyse .analyse__tools { height: 100% !important; min-height: 0; border-radius: 5px 5px 0 0 !important; }
+  html[data-lcc] main.analyse .analyse__controls { align-self: stretch; height: auto !important; }
+  html[data-lcc] main.analyse .analyse__side { margin-top: 16px; width: auto !important; max-width: none !important; }
+  html[data-lcc] main.analyse .analyse__underboard,
+  html[data-lcc] main.analyse .analyse__round-training { margin-top: 16px; }
+  html[data-lcc] main.analyse .eval-gauge { height: var(--lcc-board) !important; width: 30px !important; margin: 0 !important; }
+
+  /* player bars (generic, or the game players when known; see src/analysis.js) */
+  html[data-lcc] main.analyse::before,
+  html[data-lcc] main.analyse::after {
+    content: "Black"; grid-area: ptop; display: block; height: 40px; overflow: hidden;
+    padding: 1px 0 0 50px; white-space: nowrap; text-overflow: ellipsis;
+    font: 600 14px/20px var(--lcc-font); color: #fff;
+    background: var(--lcc-avatar) 0 0 / 40px 40px no-repeat;
+  }
+  html[data-lcc] main.analyse::after { content: "White"; grid-area: pbot; }
+  html[data-lcc] main.analyse[data-lcc-black]::before { content: attr(data-lcc-black); }
+  html[data-lcc] main.analyse[data-lcc-white]::after { content: attr(data-lcc-white); }
+  html[data-lcc] main.analyse:has(.cg-wrap.orientation-black)::before { content: "White"; }
+  html[data-lcc] main.analyse:has(.cg-wrap.orientation-black)::after { content: "Black"; }
+  html[data-lcc] main.analyse[data-lcc-white]:has(.cg-wrap.orientation-black)::before { content: attr(data-lcc-white); }
+  html[data-lcc] main.analyse[data-lcc-black]:has(.cg-wrap.orientation-black)::after { content: attr(data-lcc-black); }
+  html[data-lcc] main.analyse:has(.study__player, .relay-tour)::before,
+  html[data-lcc] main.analyse:has(.study__player, .relay-tour)::after { content: none; display: none; }
+
+  /* ---------- puzzles: big board left, wide panel right ---------- */
   html[data-lcc] main.puzzle {
     --lcc-panel-w: clamp(320px, 27vw, 440px);
-    /* chess.com boards fill the height; lichess's board-size slider is ignored here */
     --lcc-board: min(calc(100vh - 28px), calc(var(--lcc-avail-w) - var(--lcc-panel-w) - 40px));
     ---col3-uniboard-width: var(--lcc-board) !important;
     ---col2-uniboard-width: var(--lcc-board) !important;
@@ -23,19 +74,6 @@ html[data-lcc] cg-container:hover cg-resize { opacity: .35 !important; }
     column-gap: 0 !important;
     row-gap: 0 !important;
     align-items: start;
-  }
-  html[data-lcc] main.analyse {
-    grid-template-rows: calc(var(--lcc-board) - 52px) 52px auto auto auto auto minmax(0, 1fr) !important;
-    grid-template-areas:
-      "board   gauge tools"
-      "board   gauge controls"
-      "kb-move .     side"
-      "under   .     side"
-      "under   .     chat"
-      "under   .     round-training"
-      "under   .     uchat" !important;
-  }
-  html[data-lcc] main.puzzle {
     grid-template-rows: calc(var(--lcc-board) - 52px) 52px auto auto minmax(0, 1fr) !important;
     grid-template-areas:
       "board   gauge tools"
@@ -44,16 +82,9 @@ html[data-lcc] cg-container:hover cg-resize { opacity: .35 !important; }
       "kb-move .     side"
       ".       .     side" !important;
   }
-  html[data-lcc] main.analyse .analyse__tools,
   html[data-lcc] main.puzzle .puzzle__tools { height: 100% !important; min-height: 0; border-radius: 10px 10px 0 0 !important; }
-  html[data-lcc] main.analyse .analyse__controls,
   html[data-lcc] main.puzzle .puzzle__controls { height: 52px; align-self: stretch; border-radius: 0 0 10px 10px !important; }
-  html[data-lcc] main.analyse .analyse__side,
-  html[data-lcc] main.puzzle .puzzle__side { margin-top: 14px; width: auto !important; max-width: none !important; }
-  html[data-lcc] main.analyse .analyse__underboard,
-  html[data-lcc] main.analyse .analyse__round-training { margin-top: 14px; }
-  html[data-lcc] main.puzzle .puzzle__side { display: flex !important; flex-direction: column; gap: 12px; }
-  html[data-lcc] main.analyse .eval-gauge,
+  html[data-lcc] main.puzzle .puzzle__side { margin-top: 14px; width: auto !important; max-width: none !important; display: flex !important; flex-direction: column; gap: 12px; }
   html[data-lcc] main.puzzle .eval-gauge { height: var(--lcc-board) !important; margin-left: 4px !important; }
 }
 
@@ -64,10 +95,10 @@ html[data-lcc] .puzzle__tools::before {
   flex: 0 0 auto;
   display: flex; align-items: center; justify-content: center; gap: 8px;
   height: 48px; padding-left: 26px;
-  background: var(--lcc-panel-dark) no-repeat calc(50% - 46px) 50% / 20px 20px;
+  background: rgba(0, 0, 0, .14) no-repeat calc(50% - 46px) 50% / 24px 24px;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='white' stroke-width='2.6'/><path d='M15.5 15.5l5 5' stroke='white' stroke-width='2.8' stroke-linecap='round'/><path d='M7.5 12.5l2-3 2 2 2-3' fill='none' stroke='%2381b64c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-  color: #fff; font: 800 18px/1 var(--lcc-font);
-  border-bottom: 1px solid rgba(0, 0, 0, .25);
+  color: rgba(255, 255, 255, .85); font: 600 17px/1 var(--lcc-font);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .1);
 }
 html[data-lcc] .analyse__tools:has(.lcc-review)::before { content: "Game Review"; background-position: calc(50% - 62px) 50%; }
 html[data-lcc] main.study .analyse__tools::before { content: "Study"; background-position: calc(50% - 36px) 50%; }
@@ -100,3 +131,326 @@ html[data-lcc] .puzzle__feedback.play .instruction em { color: #6b6966 !importan
 
 /* the header bar already says "Game Review" */
 html[data-lcc] .analyse__tools .lcc-review__head { display: none !important; }
+
+/* =====================================================================
+   Analysis panel, measured from chess.com/analysis
+   ===================================================================== */
+html[data-lcc] {
+  --lcc-avatar: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='3' fill='%235c5a57'/><path fill='%23a9a8a6' d='M20 8a5 5 0 0 1 3.4 8.7c2.3 1.1 3.9 3.2 4.1 5.8H12.5c.2-2.6 1.8-4.7 4.1-5.8A5 5 0 0 1 20 8zm-6 16h12l1.6 6.5H12.4zM9.5 32h21v2.5h-21z'/></svg>");
+}
+html[data-lcc] main.analyse .analyse__tools { background: var(--lcc-panel) !important; box-shadow: 0 1px 1px rgba(0, 0, 0, .2); }
+
+/* engine row: toggle, engine name/depth on the right, gear */
+html[data-lcc] main.analyse .ceval {
+  height: 48px !important; padding: 0 12px !important; gap: 10px; align-items: center !important;
+  background: transparent !important; border: 0 !important;
+}
+html[data-lcc] main.analyse .ceval pearl { display: none !important; }
+html[data-lcc] main.analyse .ceval .engine {
+  flex: 1 1 auto; text-align: right; font: 400 13px/1.35 var(--lcc-font) !important; color: rgba(255, 255, 255, .72) !important;
+}
+html[data-lcc] main.analyse .ceval .engine .technology { display: none; }
+html[data-lcc] main.analyse .ceval button { color: rgba(255, 255, 255, .72) !important; }
+html[data-lcc] main.analyse .ceval .bar { position: absolute; left: 0; right: 0; bottom: 0; }
+
+/* engine lines: one 24px row each, white score box (dark when black is better) */
+html[data-lcc] main.analyse .pv_box {
+  padding: 8px 12px !important; background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .1) !important;
+}
+html[data-lcc] main.analyse .pv_box .pv {
+  height: 24px; line-height: 24px !important; padding: 0 22px 0 0 !important; margin: 0 0 1px !important; border: 0 !important;
+  font: 600 14px/24px var(--lcc-font) !important; color: rgba(255, 255, 255, .72) !important;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative;
+}
+html[data-lcc] main.analyse .pv_box .pv strong {
+  display: inline-block; min-width: 50px; height: 24px; line-height: 24px; padding: 0 4px; margin-right: 8px;
+  text-align: center; border-radius: 3px; vertical-align: top;
+  background: rgba(255, 255, 255, .95) !important; color: #312e2b !important; font-weight: 600 !important;
+}
+html[data-lcc] main.analyse .pv_box .pv strong.lcc-neg { background: #403d39 !important; color: #fff !important; }
+html[data-lcc] main.analyse .pv_box .pv .pv-san { color: rgba(255, 255, 255, .72); }
+html[data-lcc] main.analyse .pv_box .pv:hover { background: rgba(255, 255, 255, .05) !important; }
+html[data-lcc] main.analyse .pv_box .pv-wrap-toggle { position: absolute !important; right: 0; top: 0; height: 24px; opacity: .6; }
+
+/* move list: 30px rows, zebra, number column 40px, white move 100px */
+html[data-lcc] main.analyse .analyse__moves { background: transparent !important; padding-top: 8px; }
+html[data-lcc] main.analyse .tview2-column > index {
+  flex: 0 0 40px !important; width: 40px !important; height: 30px; line-height: 30px !important;
+  padding: 0 0 0 15px !important; justify-content: flex-start !important; text-align: left;
+  font: 600 13px/30px var(--lcc-font) !important; color: rgba(255, 255, 255, .5) !important; background: transparent !important;
+}
+html[data-lcc] main.analyse .tview2-column > index::after { content: "."; }
+html[data-lcc] main.analyse .tview2-column > move {
+  flex: 0 0 100px !important; width: 100px !important; height: 30px; line-height: 30px !important;
+  padding: 0 !important; background: transparent !important; border-radius: 0 !important; box-shadow: none !important;
+  font: 700 13px/30px var(--lcc-font) !important; color: rgba(255, 255, 255, .72) !important;
+}
+html[data-lcc] main.analyse .tview2-column > index + move + move { flex: 0 0 calc(100% - 140px) !important; width: calc(100% - 140px) !important; }
+html[data-lcc] main.analyse .tview2-column > index,
+html[data-lcc] main.analyse .tview2-column > move { box-sizing: border-box; overflow: hidden; }
+html[data-lcc] main.analyse .tview2-column > index:nth-of-type(even),
+html[data-lcc] main.analyse .tview2-column > index:nth-of-type(even) + move,
+html[data-lcc] main.analyse .tview2-column > index:nth-of-type(even) + move + move { background: rgba(255, 255, 255, .02) !important; }
+html[data-lcc] main.analyse .tview2-column > move san {
+  display: inline-block; height: 24px; line-height: 22px; padding: 0 4px; border-radius: 2px;
+  border-bottom: 2.7px solid transparent; vertical-align: middle;
+}
+html[data-lcc] main.analyse .tview2 move:hover san { background: rgba(255, 255, 255, .07); color: #fff; }
+html[data-lcc] main.analyse .tview2 move.active san { background: rgba(255, 255, 255, .14); border-bottom-color: rgba(255, 255, 255, .1); color: #fff; }
+html[data-lcc] main.analyse .tview2 move.active { color: #fff !important; }
+html[data-lcc] main.analyse .tview2 move.current san { box-shadow: inset 0 0 0 1px rgba(129, 182, 76, .6); }
+html[data-lcc] main.analyse .tview2-column > move eval { font: 400 12px/30px var(--lcc-font); color: rgba(255, 255, 255, .5); padding-right: 12px; }
+
+/* controls: four big buttons, then a row of labelled small ones (chess.com: New / Save / Review) */
+html[data-lcc] main.analyse .analyse__controls {
+  display: flex !important; flex-wrap: wrap; justify-content: center; align-content: flex-start;
+  padding: 16px 8px 0 !important; gap: 8px 4px; background: var(--lcc-panel) !important;
+  border-radius: 0 0 5px 5px !important; box-shadow: 0 1px 1px rgba(0, 0, 0, .2);
+}
+html[data-lcc] main.analyse .analyse__controls .jumps { order: 0; flex: 0 0 100%; display: flex !important; gap: 8px; margin: 0 !important; }
+html[data-lcc] main.analyse .analyse__controls .jumps .fbt {
+  flex: 1 1 0; height: 48px !important; margin: 0 !important; border-radius: 10px !important; font-size: 22px !important;
+  color: rgba(255, 255, 255, .85) !important;
+  background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .05)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(0, 0, 0, .14), 0 2px 4px rgba(0, 0, 0, .1) !important;
+}
+html[data-lcc] main.analyse .analyse__controls .jumps .fbt:hover:not([disabled]) { background: linear-gradient(rgba(255, 255, 255, .16), rgba(255, 255, 255, .09)) !important; }
+html[data-lcc] main.analyse .analyse__controls .jumps .fbt[disabled] { opacity: .5; }
+html[data-lcc] main.analyse .analyse__controls > .fbt {
+  order: 1; flex: 0 0 auto; height: 40px !important; padding: 0 12px !important; display: inline-flex !important; align-items: center; gap: 8px;
+  background: transparent !important; box-shadow: none !important; border-radius: 6px !important;
+  color: rgba(255, 255, 255, .72) !important; font-size: 18px !important;
+}
+html[data-lcc] main.analyse .analyse__controls > .fbt::after { font: 600 14px var(--lcc-font); text-transform: none; }
+html[data-lcc] main.analyse .analyse__controls > .fbt { text-transform: none !important; }
+html[data-lcc] main.analyse .analyse__controls > .fbt[title^="Opening explorer"]::after { content: "Explore"; }
+html[data-lcc] main.analyse .analyse__controls > .fbt[title^="Practice"]::after { content: "Practice"; }
+html[data-lcc] main.analyse .analyse__controls > .fbt[title="Menu"]::after { content: "More"; }
+html[data-lcc] main.analyse .analyse__controls > .fbt:hover { color: #fff !important; background: rgba(255, 255, 255, .06) !important; }
+html[data-lcc] main.analyse .analyse__controls > .fbt.active { color: #fff !important; background: rgba(255, 255, 255, .1) !important; }
+
+/* eval bar: 30px, left of the board, no ticks, score at the winning end */
+html[data-lcc] main.analyse .eval-gauge { border-radius: 3px; position: relative; }
+html[data-lcc] main.analyse .eval-gauge tick { display: none !important; }
+html[data-lcc] main.analyse .eval-gauge[data-lcc-ev]::after {
+  content: attr(data-lcc-ev); display: block !important; position: absolute; left: 0; right: 0; bottom: 4px; top: auto;
+  text-align: center; font: 600 10px/16px var(--lcc-font); color: #403d39; background: none !important; border: 0 !important;
+  box-shadow: none !important; border-radius: 0 !important; width: auto !important; height: 16px !important;
+}
+html[data-lcc] main.analyse .eval-gauge[data-lcc-side="b"]::after { top: 4px; bottom: auto; color: #fff; }
+html[data-lcc] main.analyse .eval-gauge.reverse[data-lcc-ev]::after { top: 4px; bottom: auto; }
+html[data-lcc] main.analyse .eval-gauge.reverse[data-lcc-side="b"]::after { top: auto; bottom: 4px; }
+html[data-lcc] main.analyse .tview2 move san { font-family: "Noto Chess", var(--lcc-font) !important; }
+html[data-lcc] main.analyse .ceval { display: flex !important; }
+html[data-lcc] main.analyse .ceval .cmn-toggle { order: -2; }
+html[data-lcc] main.analyse .ceval::before {
+  content: "Analysis"; order: -1; flex: 0 0 auto; font: 400 13px var(--lcc-font); color: rgba(255, 255, 255, .72);
+  position: static !important; background: none !important; width: auto !important; height: auto !important;
+}
+html[data-lcc] main.analyse .ceval .engine { display: flex !important; justify-content: flex-end; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
+html[data-lcc] main.analyse .ceval .engine br { display: none; }
+html[data-lcc] main.analyse .ceval .engine .info { display: inline-flex; align-items: center; gap: 4px; color: rgba(255, 255, 255, .72); }
+
+/* =====================================================================
+   Home / Play screen, measured from chess.com/play/online
+   ===================================================================== */
+@media (min-width: 1000px) {
+  html[data-lcc] main.lobby.lcc-has-play {
+    --lcc-panel-w: clamp(340px, 30vw, 500px);
+    --lcc-hb: min(calc(100vh - 124px), calc(var(--lcc-avail-w) - var(--lcc-panel-w) - 40px));
+    column-gap: 28px !important;
+  }
+  .lcc-hb { grid-template-rows: 40px var(--lcc-hb) 40px; row-gap: 10px; }
+  .lcc-play { height: calc(var(--lcc-hb) + 100px); border-radius: 5px !important; }
+  .lcc-play__tabs { background: transparent !important; }
+  .lcc-play__tabs > * { height: 56px; gap: 4px; font: 400 12px var(--lcc-font) !important; color: #fff !important; background: rgba(0, 0, 0, .14) !important; }
+  .lcc-play__tabs > .on { background: transparent !important; }
+  .lcc-play__tabs > :not(.on) { color: rgba(255, 255, 255, .72) !important; }
+  .lcc-play__body { padding: 24px 38px !important; gap: 8px !important; }
+}
+.lcc-hb__bar { align-items: flex-start !important; gap: 10px !important; font: 600 14px/20px var(--lcc-font) !important; }
+.lcc-hb__bar > span { padding-top: 1px; }
+.lcc-hb__bar svg { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; }
+.lcc-hb__clock {
+  align-self: stretch; width: 140px; min-width: 140px !important; height: 40px !important; padding: 0 10px 0 40px !important;
+  border-radius: 3px !important; font: 400 24px/40px var(--lcc-font) !important;
+}
+
+/* chess.com buttons: 56px, radius 10, soft gradient + layered shadow */
+.lcc-tc, .lcc-acts button, .lcc-acts a {
+  height: 56px !important; min-height: 56px; border-radius: 10px !important; border: 0 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important; gap: 10px !important;
+  padding: 0 16px !important; color: rgba(255, 255, 255, .85) !important; font: 800 17px var(--lcc-font) !important;
+  background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .05)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(0, 0, 0, .14), 0 2px 4px rgba(0, 0, 0, .1) !important;
+  position: relative; text-decoration: none !important;
+}
+.lcc-tc:hover, .lcc-acts button:hover, .lcc-acts a:hover { background: linear-gradient(rgba(255, 255, 255, .16), rgba(255, 255, 255, .09)) !important; }
+.lcc-tc svg:first-child { color: #81b64c; width: 22px !important; height: 22px !important; }
+.lcc-tc .chev { position: absolute; right: 18px; margin: 0 !important; color: rgba(255, 255, 255, .72); }
+.lcc-acts { gap: 8px !important; margin-top: 16px; }
+.lcc-acts span { flex-direction: row !important; }
+.lcc-acts small { display: none !important; }
+.lcc-acts svg { width: 26px !important; height: 26px !important; flex: 0 0 26px !important; color: rgba(255, 255, 255, .85) !important; }
+.lcc-go {
+  height: 56px !important; border-radius: 10px !important; border: 0 !important; font: 800 22px var(--lcc-font) !important; color: #fff !important;
+  background: linear-gradient(#81b64c, #5d9948) !important; text-shadow: 0 1px 0 rgba(0, 0, 0, .2);
+  box-shadow: inset 0 1px 0 rgba(178, 224, 104, .4), inset 0 -1px 0 #45753c, inset 0 2px 4px rgba(178, 224, 104, .5),
+    inset 0 -2px 4px rgba(69, 117, 60, .5), 0 1px 2px rgba(0, 0, 0, .14), 0 2px 4px rgba(0, 0, 0, .1) !important;
+}
+.lcc-go:hover { background: linear-gradient(#95c75a, #6aa852) !important; }
+.lcc-go.seeking { background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .05)) !important; font-size: 18px !important; }
+.lcc-play__foot { display: flex !important; justify-content: center; gap: 18px; padding: 14px 18px !important; border-top: 0 !important; }
+.lcc-play__foot a { color: rgba(255, 255, 255, .5) !important; font: 600 12px var(--lcc-font) !important; text-transform: uppercase; text-decoration: none !important; }
+.lcc-play__foot b { color: #fff; font-size: 13px; margin-right: 4px; }
+
+/* =====================================================================
+   Live game / TV, using the same chess.com measurements:
+   40px player bars, 10px gaps, 140x40 clocks, 30px move rows
+   ===================================================================== */
+@media (min-width: 800px) and (orientation: landscape), (min-width: 1000px) {
+  html[data-lcc] main.round {
+    --lcc-bar: 40px;
+    --lcc-panel-w: clamp(300px, 27vw, 420px);
+    --lcc-board: min(calc(100vh - 2 * var(--lcc-bar) - 52px), calc(var(--lcc-avail-w) - var(--lcc-panel-w) - 32px));
+  }
+  html[data-lcc] main.round .round__app { column-gap: 32px !important; }
+  html[data-lcc] main.round .round__app__board { margin: 10px 0 !important; }
+  html[data-lcc] main.round .ruser-top, html[data-lcc] main.round .ruser-bottom { margin-top: 0 !important; }
+  html[data-lcc] main.round .material-top, html[data-lcc] main.round .material-bottom { margin: 0 0 0 50px !important; align-self: end; }
+  html[data-lcc] main.round .round__app__table { border-radius: 5px !important; box-shadow: 0 1px 1px rgba(0, 0, 0, .2); }
+}
+html[data-lcc] .round__app .ruser {
+  align-items: flex-start !important; padding: 1px 150px 0 50px !important; min-height: 40px; gap: 4px !important;
+  font: 600 14px/20px var(--lcc-font) !important;
+}
+html[data-lcc] .round__app .ruser::before { border-radius: 3px !important; }
+html[data-lcc] .round__app .ruser .user-link { font-weight: 600 !important; }
+html[data-lcc] .round__app .ruser rating { color: rgba(255, 255, 255, .5) !important; font-weight: 400 !important; }
+html[data-lcc] .rclock .time {
+  height: 40px !important; line-height: 40px !important; width: 140px; min-width: 140px !important;
+  padding: 0 10px 0 40px !important; border-radius: 3px !important; font: 500 24px/40px var(--lcc-font) !important;
+  box-shadow: none !important;
+}
+html[data-lcc] .rclock.running .time::before { margin-left: -30px; }
+html[data-lcc] .rclock-black.running .time { background: #262421 !important; color: #fff !important; }
+
+/* move list: grid of 40px number | 100px white | rest black, highlight hugs the move */
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child {
+  display: grid !important; grid-template-columns: 40px 100px minmax(0, 1fr); grid-auto-rows: 30px; align-items: center;
+  align-content: start; padding: 0 !important;
+  background: repeating-linear-gradient(transparent 0 30px, rgba(255, 255, 255, .02) 30px 60px) local !important;
+}
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > * {
+  flex: none !important; width: auto !important; justify-self: start; height: 24px; line-height: 22px !important;
+  padding: 0 4px !important; border-radius: 2px; border-bottom: 2.7px solid transparent !important;
+  font: 700 13px/22px "Noto Chess", var(--lcc-font) !important; color: rgba(255, 255, 255, .72) !important; cursor: pointer;
+}
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > :nth-child(3n+1) {
+  justify-self: stretch; height: 30px; line-height: 30px !important; padding: 0 0 0 15px !important; border: 0 !important;
+  font: 600 13px/30px var(--lcc-font) !important; color: rgba(255, 255, 255, .5) !important; cursor: default; background: none !important;
+}
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > :nth-child(3n+1)::after { content: "."; }
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > :not(:nth-child(3n+1)):hover { background: rgba(255, 255, 255, .07) !important; color: #fff !important; }
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > [class]:not([class=""]):not(:nth-child(3n+1)) {
+  background: rgba(255, 255, 255, .14) !important; border-bottom-color: rgba(255, 255, 255, .1) !important; color: #fff !important;
+}
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > div { grid-column: 1 / -1; justify-self: stretch; height: auto; }
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) { padding: 8px !important; gap: 8px !important; background: transparent !important; border-top: 1px solid rgba(255, 255, 255, .1) !important; }
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) .fbt {
+  height: 40px !important; border-radius: 10px !important; color: rgba(255, 255, 255, .85) !important;
+  background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .05)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(0, 0, 0, .14), 0 2px 4px rgba(0, 0, 0, .1) !important;
+}
+/* the move list takes whatever height the board leaves and scrolls (no page growth) */
+@media (min-width: 1000px) {
+  html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) { contain: size; align-self: stretch; }
+  html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child { overflow-y: auto !important; min-height: 0; }
+}
+
+/* =====================================================================
+   Puzzles, measured from chess.com/puzzles: big "Puzzles" header,
+   coach bubble at the top, no move list while solving, big grey buttons
+   ===================================================================== */
+html[data-lcc] .puzzle__tools::before { order: -2; height: 64px !important; font: 800 26px/1 var(--lcc-font) !important; color: #fff !important; background-size: 30px 30px !important; background-position: calc(50% - 64px) 50% !important; padding-left: 40px !important; }
+html[data-lcc] .puzzle__tools .puzzle__feedback { order: -1; flex: 0 0 auto !important; }
+html[data-lcc] .puzzle__tools:has(.puzzle__feedback.play) .puzzle__moves { display: none !important; }
+html[data-lcc] .puzzle__tools .puzzle__moves { flex: 1 1 auto; }
+html[data-lcc] .puzzle__feedback.play { padding: 24px 22px 12px !important; background: transparent !important; border: 0 !important; }
+html[data-lcc] .puzzle__feedback.play .no-square { flex-basis: 70px !important; width: 70px !important; height: 70px !important; }
+html[data-lcc] .puzzle__feedback.play .instruction { border-radius: 5px !important; padding: 12px 14px !important; }
+html[data-lcc] .puzzle__feedback.play .instruction strong { font: 600 14px/20px var(--lcc-font) !important; }
+html[data-lcc] .puzzle__feedback.play .instruction em { font: 600 14px/20px var(--lcc-font) !important; font-style: normal !important; color: #312e2b !important; }
+html[data-lcc] main.puzzle .puzzle__controls { background: rgba(0, 0, 0, .14) !important; padding: 8px 16px !important; }
+html[data-lcc] main.puzzle .puzzle__controls .jumps .fbt { color: rgba(255, 255, 255, .72) !important; }
+html[data-lcc] .puzzle__feedback .view_solution .button, html[data-lcc] .puzzle__feedback .button.button-empty {
+  height: 48px; border-radius: 10px !important; border: 0 !important; font: 800 17px var(--lcc-font) !important; color: rgba(255, 255, 255, .85) !important;
+  background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .05)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(0, 0, 0, .14), 0 2px 4px rgba(0, 0, 0, .1) !important;
+}
+
+/* =====================================================================
+   Sidebar, measured from chess.com's nav: 8px inset, 40px rows,
+   5px rounded hover, 24px icons; collapsed = 56px wide, 40x40 items
+   ===================================================================== */
+@media (min-width: 800px) { html[data-lcc][data-lcc-nav="collapsed"] { --lcc-nav-w: 56px !important; } }
+html[data-lcc] #lcc-nav { background: #262522 !important; padding-top: 8px !important; }
+html[data-lcc] #lcc-nav .lcc-logo { height: 52px; margin: 0 8px; padding: 0 8px !important; border-radius: 5px; }
+html[data-lcc] #lcc-nav .lcc-item > a,
+html[data-lcc] #lcc-nav .lcc-btm > a,
+html[data-lcc] #lcc-nav .lcc-btm > button {
+  height: 40px !important; margin: 0 8px; width: calc(100% - 16px) !important; padding: 0 8px !important; gap: 10px !important;
+  border-radius: 5px; font: 600 15px var(--lcc-font) !important; color: rgba(255, 255, 255, .85) !important;
+}
+html[data-lcc] #lcc-nav .lcc-item > a svg,
+html[data-lcc] #lcc-nav .lcc-btm svg { flex: 0 0 24px !important; width: 24px !important; height: 24px !important; }
+html[data-lcc] #lcc-nav .lcc-item:hover > a,
+html[data-lcc] #lcc-nav .lcc-item.lcc-open > a,
+html[data-lcc] #lcc-nav .lcc-btm > a:hover,
+html[data-lcc] #lcc-nav .lcc-btm > button:hover { background: rgba(0, 0, 0, .2) !important; color: #fff !important; }
+html[data-lcc] #lcc-nav .lcc-item.lcc-current > a { color: #fff !important; }
+html[data-lcc][data-lcc-nav="collapsed"] #lcc-nav .lcc-logo { padding: 0 5px !important; }
+html[data-lcc][data-lcc-nav="collapsed"] #lcc-nav .lcc-item > a,
+html[data-lcc][data-lcc-nav="collapsed"] #lcc-nav .lcc-btm > a,
+html[data-lcc][data-lcc-nav="collapsed"] #lcc-nav .lcc-btm > button { padding: 0 8px !important; justify-content: flex-start; }
+html[data-lcc][data-lcc-nav="collapsed"] #lcc-nav .lcc-auth { margin: 10px 6px 0 !important; }
+
+/* =====================================================================
+   Studies: analysis layout plus the chapter list in its own column
+   (wide screens) and interactive lessons filling the panel
+   ===================================================================== */
+@media (min-width: 1000px) {
+  html[data-lcc] main.analyse.gamebook-play .gamebook {
+    grid-area: 1 / 5 / 7 / 6 !important; align-self: stretch; height: auto !important;
+    background: var(--lcc-panel) !important; border-radius: 5px; padding: 16px; box-shadow: 0 1px 1px rgba(0, 0, 0, .2);
+  }
+  html[data-lcc] main.analyse .study__side, html[data-lcc] main.analyse .analyse__side:has(.study__chapters) { border-radius: 5px !important; }
+}
+@media (min-width: 1500px) {
+  html[data-lcc] main.analyse:has(.study__chapters) {
+    --lcc-board: min(calc(100vh - 135px), calc(var(--lcc-avail-w) - var(--lcc-panel-w) - 80px - 316px));
+    grid-template-columns: 30px 13px var(--lcc-board) 32px var(--lcc-panel-w) 16px 300px !important;
+    grid-template-areas:
+      ".     . ptop    . tools    . side"
+      ".     . .       . tools    . side"
+      "gauge . board   . tools    . side"
+      "gauge . board   . controls . side"
+      ".     . .       . controls . side"
+      ".     . pbot    . controls . side"
+      ".     . kb-move . .        . ."
+      ".     . under   . .        . ."
+      ".     . under   . chat     . ."
+      ".     . under   . round-training . ."
+      ".     . under   . uchat    . ." !important;
+  }
+  html[data-lcc] main.analyse:has(.study__chapters) .analyse__side {
+    margin-top: 0 !important; align-self: stretch; height: auto !important; max-height: none; overflow: auto;
+    display: flex; flex-direction: column;
+  }
+}
+html[data-lcc] .study__chapters > * { min-height: 40px; border-radius: 0; font: 600 14px var(--lcc-font); color: rgba(255, 255, 255, .72); }
+html[data-lcc] .study__chapters > :hover { background: rgba(255, 255, 255, .05) !important; color: #fff; }
+html[data-lcc] .study__chapters > .active { background: rgba(255, 255, 255, .1) !important; color: #fff !important; }
+/* lichess's study page has no "study" class on main; detect it by its chapter list */
+html[data-lcc] main.analyse:has(.study__chapters) .analyse__tools::before { content: "Study"; background-position: calc(50% - 36px) 50%; }

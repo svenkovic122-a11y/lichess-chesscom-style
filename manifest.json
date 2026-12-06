@@ -1,9 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Lichess, chess.com style",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Makes lichess.org look and feel like chess.com: sidebar navigation, green board, chess.com-style play, puzzle and game-review screens.",
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "action": {
     "default_title": "Lichess, chess.com style",
     "default_popup": "popup/popup.html"
@@ -15,14 +17,37 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://lichess.org/*"],
-      "css": ["css/theme.css", "css/board.css", "css/shell.css", "css/pages.css", "css/review.css", "css/polish.css", "css/layout.css"],
-      "js": ["src/config.js", "src/early.js"],
+      "matches": [
+        "https://lichess.org/*"
+      ],
+      "css": [
+        "css/theme.css",
+        "css/board.css",
+        "css/shell.css",
+        "css/pages.css",
+        "css/review.css",
+        "css/polish.css",
+        "css/layout.css"
+      ],
+      "js": [
+        "src/config.js",
+        "src/early.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["https://lichess.org/*"],
-      "js": ["src/icons.js", "src/shell.js", "src/play.js", "src/round.js", "src/review.js", "src/brand.js"],
+      "matches": [
+        "https://lichess.org/*"
+      ],
+      "js": [
+        "src/icons.js",
+        "src/shell.js",
+        "src/play.js",
+        "src/round.js",
+        "src/analysis.js",
+        "src/review.js",
+        "src/brand.js"
+      ],
       "run_at": "document_end"
     }
   ]
