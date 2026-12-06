@@ -31,7 +31,7 @@
       for (const p of PIECES) {
         const prop = `---${color}-${p}`;
         if (s.enabled && s.pieces && s.pieces !== 'lichess') {
-          html.style.setProperty(prop, `url(/assets/piece/${s.pieces}/${color[0]}${LETTER[p]}.svg)`);
+          html.style.setProperty(prop, `url(${LCC.pieceUrl(s.pieces, color[0] + LETTER[p])})`);
         } else {
           html.style.removeProperty(prop);
         }
@@ -39,6 +39,27 @@
     }
     document.dispatchEvent(new CustomEvent('lcc:settings', { detail: s }));
   }
+
+  // chess.com's move-notation font ("Chess Note"): fetched once by the background worker, cached,
+  // then registered as "LCC Fig". data-lcc-fig switches the move lists over to it (CSS in layout.css).
+  function addFont(b64) {
+    try {
+      const bin = atob(b64);
+      const buf = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+      const face = new FontFace('LCC Fig', buf.buffer);
+      return face.load().then((f) => { document.fonts.add(f); html.setAttribute('data-lcc-fig', ''); return true; }, () => false);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  try {
+    chrome.storage.local.get({ lccFig: null }, (v) => {
+      if (v && v.lccFig) { addFont(v.lccFig); return; }
+      chrome.runtime.sendMessage({ type: 'lcc-font' }, (r) => {
+        if (chrome.runtime.lastError || !r || !r.ok) return; // keep the fallback figurines
+        addFont(r.b64).then((ok) => { if (ok) chrome.storage.local.set({ lccFig: r.b64 }); });
+      });
+    });
+  } catch (e) { /* extension reloaded */ }
 
   LCC.ready = LCC.loadSettings().then((s) => { apply(s); return s; });
 

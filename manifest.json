@@ -1,11 +1,17 @@
 {
   "manifest_version": 3,
   "name": "Lichess, chess.com style",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Makes lichess.org look and feel like chess.com: sidebar navigation, green board, chess.com-style play, puzzle and game-review screens.",
   "permissions": [
     "storage"
   ],
+  "host_permissions": [
+    "https://www.chess.com/*"
+  ],
+  "background": {
+    "service_worker": "src/bg.js"
+  },
   "action": {
     "default_title": "Lichess, chess.com style",
     "default_popup": "popup/popup.html"
@@ -44,7 +50,9 @@
         "src/shell.js",
         "src/play.js",
         "src/round.js",
+        "src/gamepanel.js",
         "src/analysis.js",
+        "src/figs.js",
         "src/review.js",
         "src/brand.js"
       ],

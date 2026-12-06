@@ -170,6 +170,8 @@ html[data-lcc] main.analyse .pv_box .pv strong {
 }
 html[data-lcc] main.analyse .pv_box .pv strong.lcc-neg { background: #403d39 !important; color: #fff !important; }
 html[data-lcc] main.analyse .pv_box .pv .pv-san { color: rgba(255, 255, 255, .72); }
+/* study player bars: lichess paints empty gradient strips above and below the board when a chapter has no player names */
+html[data-lcc] main.analyse .study__player { background: none !important; box-shadow: none !important; }
 html[data-lcc] main.analyse .pv_box .pv:hover { background: rgba(255, 255, 255, .05) !important; }
 html[data-lcc] main.analyse .pv_box .pv-wrap-toggle { position: absolute !important; right: 0; top: 0; height: 24px; opacity: .6; }
 
@@ -337,36 +339,38 @@ html[data-lcc] .rclock.running .time::before { margin-left: -30px; }
 html[data-lcc] .rclock-black.running .time { background: #262421 !important; color: #fff !important; }
 
 /* move list: grid of 40px number | 100px white | rest black, highlight hugs the move */
-html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child {
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child) {
   display: grid !important; grid-template-columns: 40px 100px minmax(0, 1fr); grid-auto-rows: 30px; align-items: center;
   align-content: start; padding: 0 !important;
   background: repeating-linear-gradient(transparent 0 30px, rgba(255, 255, 255, .02) 30px 60px) local !important;
 }
-html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > * {
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child) > * {
   flex: none !important; width: auto !important; justify-self: start; height: 24px; line-height: 22px !important;
   padding: 0 4px !important; border-radius: 2px; border-bottom: 2.7px solid transparent !important;
   font: 700 13px/22px "Noto Chess", var(--lcc-font) !important; color: rgba(255, 255, 255, .72) !important; cursor: pointer;
 }
-html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > :nth-child(3n+1) {
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child) > :nth-child(3n+1) {
   justify-self: stretch; height: 30px; line-height: 30px !important; padding: 0 0 0 15px !important; border: 0 !important;
   font: 600 13px/30px var(--lcc-font) !important; color: rgba(255, 255, 255, .5) !important; cursor: default; background: none !important;
 }
-html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > :nth-child(3n+1)::after { content: "."; }
-html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > :not(:nth-child(3n+1)):hover { background: rgba(255, 255, 255, .07) !important; color: #fff !important; }
-html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > [class]:not([class=""]):not(:nth-child(3n+1)) {
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child) > :nth-child(3n+1)::after { content: "."; }
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child) > :not(:nth-child(3n+1)):hover { background: rgba(255, 255, 255, .07) !important; color: #fff !important; }
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child) > [class]:not([class=""]):not(:nth-child(3n+1)) {
   background: rgba(255, 255, 255, .14) !important; border-bottom-color: rgba(255, 255, 255, .1) !important; color: #fff !important;
 }
-html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child > div { grid-column: 1 / -1; justify-self: stretch; height: auto; }
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child) > div { grid-column: 1 / -1; justify-self: stretch; height: auto; }
 html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) { padding: 8px !important; gap: 8px !important; background: transparent !important; border-top: 1px solid rgba(255, 255, 255, .1) !important; }
 html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) .fbt {
   height: 40px !important; border-radius: 10px !important; color: rgba(255, 255, 255, .85) !important;
   background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .05)) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(0, 0, 0, .14), 0 2px 4px rgba(0, 0, 0, .1) !important;
 }
+/* lichess pref "move list while playing" off: only the button row is rendered; keep it at the bottom */
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :only-child:has(.fbt) { margin-top: auto !important; }
 /* the move list takes whatever height the board leaves and scrolls (no page growth) */
 @media (min-width: 1000px) {
   html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) { contain: size; align-self: stretch; }
-  html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child { overflow-y: auto !important; min-height: 0; }
+  html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child) { overflow-y: auto !important; min-height: 0; }
 }
 
 /* =====================================================================
@@ -389,6 +393,8 @@ html[data-lcc] .puzzle__feedback .view_solution .button, html[data-lcc] .puzzle_
   background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .05)) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(0, 0, 0, .14), 0 2px 4px rgba(0, 0, 0, .1) !important;
 }
+/* narrow panels (100% zoom on a laptop): keep each label on one line; the buttons stack instead */
+html[data-lcc] .puzzle__feedback .view_solution .button { flex: 1 1 auto !important; white-space: nowrap; padding: 0 14px !important; }
 
 /* =====================================================================
    Sidebar, measured from chess.com's nav: 8px inset, 40px rows,
@@ -415,6 +421,28 @@ html[data-lcc][data-lcc-nav="collapsed"] #lcc-nav .lcc-item > a,
 html[data-lcc][data-lcc-nav="collapsed"] #lcc-nav .lcc-btm > a,
 html[data-lcc][data-lcc-nav="collapsed"] #lcc-nav .lcc-btm > button { padding: 0 8px !important; justify-content: flex-start; }
 html[data-lcc][data-lcc-nav="collapsed"] #lcc-nav .lcc-auth { margin: 10px 6px 0 !important; }
+/* short windows (e.g. 100% zoom on a scaled laptop/4K screen): keep everything visible.
+   Nothing in the sidebar may shrink below its size; rows get shorter instead. */
+html[data-lcc] #lcc-nav > * { flex-shrink: 0; }
+html[data-lcc] #lcc-nav > .lcc-spacer { flex-shrink: 1; min-height: 0 !important; }
+@media (max-height: 720px) {
+  html[data-lcc] #lcc-nav { padding-top: 4px !important; }
+  html[data-lcc] #lcc-nav .lcc-logo { height: 44px; }
+  html[data-lcc] #lcc-nav .lcc-item > a,
+  html[data-lcc] #lcc-nav .lcc-btm > a,
+  html[data-lcc] #lcc-nav .lcc-btm > button { height: 34px !important; }
+  html[data-lcc] #lcc-nav .lcc-search { margin: 4px 10px 2px !important; }
+  html[data-lcc] #lcc-nav .lcc-search input { height: 32px !important; }
+  html[data-lcc] #lcc-nav .lcc-search svg { top: 7px !important; }
+}
+@media (max-height: 540px) {
+  html[data-lcc] #lcc-nav .lcc-logo { height: 40px; }
+  html[data-lcc] #lcc-nav .lcc-item > a,
+  html[data-lcc] #lcc-nav .lcc-btm > a,
+  html[data-lcc] #lcc-nav .lcc-btm > button { height: 30px !important; font-size: 14px !important; }
+  html[data-lcc] #lcc-nav .lcc-item > a svg,
+  html[data-lcc] #lcc-nav .lcc-btm svg { flex-basis: 22px !important; width: 22px !important; height: 22px !important; }
+}
 
 /* =====================================================================
    Studies: analysis layout plus the chapter list in its own column
@@ -454,3 +482,126 @@ html[data-lcc] .study__chapters > :hover { background: rgba(255, 255, 255, .05) 
 html[data-lcc] .study__chapters > .active { background: rgba(255, 255, 255, .1) !important; color: #fff !important; }
 /* lichess's study page has no "study" class on main; detect it by its chapter list */
 html[data-lcc] main.analyse:has(.study__chapters) .analyse__tools::before { content: "Study"; background-position: calc(50% - 36px) 50%; }
+
+/* =====================================================================
+   Move-list figurines in chess.com's own notation font (loaded by early.js
+   as "LCC Fig", sets data-lcc-fig). src/figs.js marks moves that start with a
+   piece: data-lcc-pc="w"/"b". Dark mode on chess.com: white = lowercase
+   (solid) glyph, black = uppercase (outline) glyph, 23px, then a space-wide gap.
+   Without the font, the "Noto Chess" figurines above stay as the fallback.
+   ===================================================================== */
+html[data-lcc][data-lcc-fig] main.analyse .tview2 move san,
+html[data-lcc][data-lcc-fig] main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child) > * {
+  font-family: var(--lcc-font) !important;
+}
+html[data-lcc][data-lcc-fig] [data-lcc-pc]::first-letter {
+  font-family: "LCC Fig" !important; font-weight: 400; font-size: 23px; line-height: 0; margin-right: 4px;
+}
+html[data-lcc][data-lcc-fig] [data-lcc-pc="w"]::first-letter { text-transform: lowercase; }
+/* engine lines: chess.com draws these figurines at 20px with a 1.5px gap */
+html[data-lcc][data-lcc-fig] .pv_box .pv-san[data-lcc-pc] { display: inline-block; }
+html[data-lcc][data-lcc-fig] .pv_box .pv-san[data-lcc-pc]::first-letter { font-size: 20px; margin-right: 1.5px; }
+
+/* =====================================================================
+   Live game panel like chess.com (src/gamepanel.js): 500px panel with a
+   "Play / New Game / Games / Players" header (56px) and "Moves / Chat / Info"
+   tabs (48px). Chat and game info live in the panel, so the separate side
+   column is gone and the board gets the room. Big arrow buttons under the
+   moves; draw / resign as small text buttons at the bottom.
+   ===================================================================== */
+@media (min-width: 1000px) {
+  html[data-lcc] main.round.lcc-gp-on {
+    --lcc-panel-w: clamp(340px, 30vw, 500px);
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "app" "under" !important;
+    justify-items: center;
+  }
+  html[data-lcc] main.round.lcc-gp-on .round__side { display: none !important; }
+  html[data-lcc] main.round.lcc-gp-on .round__app__table { position: relative; overflow: hidden; }
+  /* moves start under the header: 56 + 48 = 104px, the first 40px row is the player bar row */
+  html[data-lcc] main.round.lcc-gp-on .round__app > :not(div):not(.lcc-review-btn) { margin-top: 64px !important; }
+  html[data-lcc] main.round.lcc-gp-on[data-lcc-tab="chat"] .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child),
+  html[data-lcc] main.round.lcc-gp-on[data-lcc-tab="info"] .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child) { visibility: hidden; }
+}
+html[data-lcc] .lcc-gp { display: none; }
+@media (min-width: 1000px) {
+  html[data-lcc] main.round.lcc-gp-on .lcc-gp { display: block; position: absolute; inset: 0 0 auto 0; z-index: 2; }
+}
+.lcc-gp__main { display: grid; grid-template-columns: repeat(4, 1fr); height: 56px; }
+.lcc-gp__main a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font: 400 12px var(--lcc-font); color: rgba(255, 255, 255, .72) !important; text-decoration: none !important;
+  background: rgba(0, 0, 0, .14);
+}
+.lcc-gp__main a:first-child { border-top-left-radius: 5px; }
+.lcc-gp__main a:last-child { border-top-right-radius: 5px; }
+.lcc-gp__main a.on { background: transparent; color: #fff !important; }
+.lcc-gp__main a:hover { color: #fff !important; }
+.lcc-gp__main svg { width: 22px; height: 22px; }
+.lcc-gp__tabs { display: grid; grid-template-columns: repeat(3, 1fr); height: 48px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.lcc-gp__tabs button {
+  display: flex !important; align-items: center; justify-content: center; padding: 0 !important;
+  border: 0; background: none; cursor: pointer; font: 400 15px var(--lcc-font); color: rgba(255, 255, 255, .72);
+  box-shadow: inset 0 -3px 0 transparent;
+}
+.lcc-gp__tabs button:hover { color: #fff; }
+.lcc-gp__tabs button.on { color: #fff; box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .72); }
+.lcc-gp__pane { display: none; position: absolute; left: 0; right: 0; overflow: auto; background: var(--lcc-panel); }
+main[data-lcc-tab="chat"] .lcc-gp__pane[data-pane="chat"], main[data-lcc-tab="info"] .lcc-gp__pane[data-pane="info"] { display: flex; flex-direction: column; }
+.lcc-gp__pane .mchat { flex: 1 1 auto; height: 100% !important; max-height: none !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; margin: 0 !important; }
+.lcc-gp__pane .mchat__tabs { border-radius: 0 !important; }
+.lcc-gp__pane .game__meta, .lcc-gp__pane > * { box-shadow: none !important; border-radius: 0 !important; margin: 0 !important; background: transparent !important; }
+
+/* arrow buttons under the moves: four big buttons across the panel */
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) { display: flex !important; gap: 8px !important; }
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) .fbt.repeatable { flex: 1 1 0 !important; height: 48px !important; font-size: 22px !important; }
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) .noop { display: none !important; }
+
+/* abort / takeback / draw / resign: small text buttons like chess.com's "½ Draw  Resign" */
+html[data-lcc] main.round .rcontrols .ricons { display: flex !important; justify-content: flex-start !important; gap: 4px !important; padding: 4px 8px !important; }
+html[data-lcc] main.round .rcontrols .ricons .fbt {
+  flex: 0 0 auto !important; width: auto !important; height: 36px !important; padding: 0 10px !important;
+  display: inline-flex !important; align-items: center; gap: 6px;
+  background: transparent !important; box-shadow: none !important; border-radius: 5px !important;
+  color: rgba(255, 255, 255, .72) !important; font-size: 16px !important;
+}
+html[data-lcc] main.round .rcontrols .ricons .fbt:hover { background: rgba(255, 255, 255, .07) !important; color: #fff !important; }
+html[data-lcc] main.round .rcontrols .ricons .fbt::after { font: 600 14px var(--lcc-font); }
+html[data-lcc] main.round .rcontrols .ricons .abort::after { content: "Abort"; }
+html[data-lcc] main.round .rcontrols .ricons .takeback-yes::after { content: "Takeback"; }
+html[data-lcc] main.round .rcontrols .ricons .draw-yes::after { content: "Draw"; }
+html[data-lcc] main.round .rcontrols .ricons .resign::after { content: "Resign"; }
+html[data-lcc] main.round .rcontrols .ricons .board-menu-toggle-btn { margin-left: auto !important; }
+
+/* ---- button sizes measured on chess.com's game page (500px panel) ----
+   arrows: 5 equal buttons, 48px tall (87px wide), 8px gaps, padding 16px 16px 0, radius 10, 24px icons
+   Game Review: 64px, radius 10, 800 22px, green gradient
+   New game / Rematch: 40px, radius 5, 600 14px, two per row, 8px gap, 16px padding */
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) {
+  padding: 16px 16px 0 !important; gap: 8px !important; border-top: 0 !important;
+}
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) .fbt {
+  flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; height: 48px !important; margin: 0 !important;
+  padding: 0 !important; border-radius: 10px !important; font-size: 24px !important; line-height: 48px !important;
+}
+html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) .fbt[disabled] { opacity: .5; }
+html[data-lcc] .lcc-review-btn {
+  height: 64px !important; margin: 16px 16px 0 !important; border-radius: 10px !important; font: 800 22px var(--lcc-font) !important;
+  background: linear-gradient(#81b64c, #5d9948) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15), 0 1px 2px rgba(0, 0, 0, .14), 0 2px 4px rgba(0, 0, 0, .1) !important;
+}
+html[data-lcc] .lcc-review-btn:hover { background: linear-gradient(#8fc25a, #67a552) !important; }
+html[data-lcc] .rcontrols .follow-up { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; padding: 16px !important; }
+html[data-lcc] .rcontrols .follow-up > :not(.fbt):not(.button):not(.rematch-decline) { grid-column: 1 / -1; }
+html[data-lcc] .rcontrols .follow-up .fbt, html[data-lcc] .rcontrols .follow-up .button {
+  height: 40px !important; margin: 0 !important; padding: 0 8px !important; border-radius: 5px !important;
+  display: flex !important; align-items: center; justify-content: center;
+  font: 600 14px var(--lcc-font) !important; text-transform: none !important; color: rgba(255, 255, 255, .85) !important;
+  background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .05)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(0, 0, 0, .14), 0 2px 4px rgba(0, 0, 0, .1) !important;
+}
+html[data-lcc] .rcontrols .follow-up .fbt:hover { background: linear-gradient(rgba(255, 255, 255, .16), rgba(255, 255, 255, .09)) !important; color: #fff !important; }
+html[data-lcc] .rcontrols .follow-up .fbt.rematch.glowing { background: linear-gradient(#81b64c, #5d9948) !important; color: #fff !important; }
+html[data-lcc] .rcontrols .follow-up a.fbt[href*="analysis"], html[data-lcc] .rcontrols .follow-up a.fbt[href*="#"] { grid-column: 1 / -1; }
+html[data-lcc] main.round .rcontrols { padding: 0 !important; }
+html[data-lcc] main.round .rcontrols .ricons { padding: 8px 6px !important; }

@@ -25,14 +25,14 @@
   for (const p of LCC.PIECE_SETS) {
     const o = document.createElement('option');
     o.value = p;
-    o.textContent = p === 'lichess' ? 'Use my lichess setting' : p[0].toUpperCase() + p.slice(1);
+    o.textContent = p === 'lichess' ? 'Use my lichess setting' : p === 'chesscom' ? 'Chess.com (Neo)' : p[0].toUpperCase() + p.slice(1);
     sel.append(o);
   }
   sel.value = s.pieces;
   const preview = () => {
     const p = sel.value;
     $('preview').innerHTML = p === 'lichess' ? '' :
-      ['wK', 'wQ', 'wN', 'wB', 'bK', 'bQ', 'bN', 'bP'].map((x) => `<img src="https://lichess.org/assets/piece/${p}/${x}.svg" alt="">`).join('');
+      ['wK', 'wQ', 'wN', 'wB', 'bK', 'bQ', 'bN', 'bP'].map((x) => `<img src="${LCC.pieceUrl(p, x)}" alt="">`).join('');
   };
   sel.addEventListener('change', () => { LCC.saveSettings({ pieces: sel.value, piecesChosen: true }); preview(); });
   preview();

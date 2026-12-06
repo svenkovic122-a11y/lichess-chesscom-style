@@ -6,7 +6,7 @@ A Chrome / Brave (Manifest V3) extension that makes lichess.org look and behave 
 
 ## Install
 
-1. Download `lichess-chesscom-style-v1.1.0.zip` from the [latest release](https://github.com/svenkovic122-a11y/lichess-chesscom-style/releases/latest) and unzip it.
+1. Download `lichess-chesscom-style-v1.2.0.zip` from the [latest release](https://github.com/svenkovic122-a11y/lichess-chesscom-style/releases/latest) and unzip it.
 
 ### Load it unpacked
 
@@ -21,30 +21,32 @@ A Chrome / Brave (Manifest V3) extension that makes lichess.org look and behave 
 |---|---|
 | Whole site | chess.com dark palette, typography, 3D green and grey buttons, panels, tabs, inputs, tables, dialogs |
 | Navigation | Left sidebar like chess.com (Play, Puzzles, Learn, Watch, News, Social, More) with hover flyouts, player search with autocomplete, Sign Up / Log In, collapse to icons. Lichess's own notifications, challenges and user menu stay working, docked at the bottom of the sidebar. |
-| Board | chess.com green board (plus 7 other color themes), chunky piece set by default (any lichess set can be picked), coordinates in the square corners, yellow last-move highlight, grey legal-move dots and capture rings, orange arrows |
+| Board | chess.com green board (plus 7 other color themes), chess.com's own Neo pieces by default (any lichess set can be picked instead), coordinates in the square corners, yellow last-move highlight, grey legal-move dots and capture rings, orange arrows |
 | Home / Play | chess.com Play screen: big board with Opponent / You bars and clocks, New Game / Lobby / Players tabs, a time-control picker grouped Bullet / Blitz / Rapid / Classical, one big green **Start Game** button (lichess's real quick pairing; click again to cancel), Play a Friend, Play Computer, Custom Game, Tournaments, live player and game counts |
-| Live game | chess.com layout: 40px player bars with avatar, name, rating and captured pieces above and below the board, 140×40 clocks (white/dark, red when low), a full-height board, and a right-hand panel with the moves as a number / white / black table, nav buttons and draw/resign controls. A green **Game Review** button appears when the game ends. |
+| Live game | chess.com layout: 40px player bars with avatar, name, rating and captured pieces above and below the board, 140×40 clocks (white/dark, red when low), a full-height board, and a 500px panel like chess.com's: Play / New Game / Games / Players header, Moves / Chat / Info tabs (lichess's chat and game info move into the panel), the moves as a number / white / black table, five 48px arrow buttons, and Draw / Resign as small text buttons. A green **Game Review** button appears when the game ends. |
 | Game Review | On finished, analysed games: accuracy for both players, counts of Best / Excellent / Good / Book / Inaccuracy / Mistake / Miss / Blunder / Great, key moments, a coach line per move ("Nf3 is a mistake. Nd4 was best."), badges in the move list and on the board square. Built on lichess's free server analysis. If a game isn't analysed yet, it can request the analysis (needs a lichess login). |
-| Analysis | chess.com analysis layout: player bars above and below the board, a 30px eval bar on the left with the score printed on it, an "Analysis" panel with 3 engine lines and white/black score boxes, the move list in 30px rows with piece icons, four big arrow buttons plus Explore / Practice / More |
+| Analysis | chess.com analysis layout: player bars above and below the board, a 30px eval bar on the left with the score printed on it, an "Analysis" panel with 3 engine lines and white/black score boxes, the move list in 30px rows with chess.com's piece icons, four big arrow buttons plus Explore / Practice / More |
 | Puzzles | Big "Puzzles" header, the prompt as a coach speech bubble at the top, move list hidden while solving, rounded hint / solution buttons, green/red success and fail states, themed Storm / Racer / Streak |
 | Studies | Same look as the analysis board, with a "Study" panel and the chapter list in its own column on wide screens |
 | Learn, profiles, tournaments, TV | Re-skinned to match |
+
+Move lists everywhere (games, analysis, studies, puzzles) use chess.com's own notation font for the piece icons: solid for white moves, outlined for black.
 
 Settings live in the toolbar popup: on/off, board theme, piece set, review on/off, board badges, move dots, collapsed sidebar.
 
 ## Screenshots
 
-Each image shows default lichess, chess.com for reference, and lichess with the extension side by side, with the biggest changes listed underneath. Sizes, colours and spacing were measured on chess.com and matched in CSS. Empty margins are trimmed from the screenshots.
+Each image shows default lichess, chess.com for reference, and lichess with the extension side by side, with the biggest changes listed underneath. Sizes, colours and spacing were measured on chess.com and matched in CSS. The extension shots were taken at 100% browser zoom on a laptop screen. Empty margins are trimmed from the screenshots.
 
 ![Analysis board](screenshots/analysis.png)
 ![Games](screenshots/games.png)
 ![Puzzles](screenshots/puzzles.png)
 ![Studies](screenshots/studies.png)
+![Game Review](screenshots/review.png)
 
-From v1.0 (these pages haven't changed since):
+From v1.0 (this page hasn't changed since):
 
 ![Lessons](screenshots/learn.png)
-![Game Review](screenshots/review.png)
 
 ## How the classifications work
 
@@ -70,12 +72,15 @@ src/play.js      home Play screen
 src/round.js     Game Review button after games
 src/analysis.js  analysis board: player names, eval-bar score, score-box colours
 src/review.js    Game Review engine + UI
+src/gamepanel.js live game panel: header, Moves / Chat / Info tabs
+src/figs.js      marks moves that start with a piece (for the notation font)
+src/bg.js        background worker: fetches chess.com's notation font
 src/brand.js     wording tweaks (sentence-case headings, menu labels)
 css/*.css        theme, board, shell, pages, review, polish, layout
 popup/           toolbar popup
 ```
 
-No chess.com assets are used: icons are original, pieces come from lichess's own sets, and board colours are plain hex values. This is an unofficial fan project, not affiliated with lichess.org or chess.com. Everything runs locally in your browser. The only setting it stores is your popup choices (in Chrome sync storage).
+Nothing from chess.com is included in this repository. The default piece images and the move-notation font are loaded from chess.com's servers while you use lichess. The font goes through the extension's background worker, because lichess blocks fonts from other sites; that is why the extension asks for access to www.chess.com. Icons are original, the other piece sets come from lichess, and board colours are plain hex values. This is an unofficial fan project, not affiliated with lichess.org or chess.com. Everything runs locally in your browser. It stores only your popup choices (Chrome sync storage) and a cached copy of the notation font (local storage).
 
 ## License
 

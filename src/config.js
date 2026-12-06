@@ -14,9 +14,16 @@
     lichess:{ name: 'Lichess setting', light: null, dark: null },
   };
 
-  // Lichess-hosted piece sets (served same-origin from /assets/piece/<set>/<piece>.svg).
+  // chess.com's own piece set (the textured Neo it serves by default), loaded from its image server
+  // at runtime; nothing from chess.com is bundled with the extension.
+  const CHESSCOM_PIECES = 'https://assets-themes.chess.com/image/ejgfv/150/';
+  const pieceUrl = (set, code) => set === 'chesscom'   // code like "wN"
+    ? `${CHESSCOM_PIECES}${code.toLowerCase()}.png`
+    : `https://lichess.org/assets/piece/${set}/${code}.svg`;
+
+  // 'chesscom' first, then lichess-hosted piece sets (served from /assets/piece/<set>/<piece>.svg).
   const PIECE_SETS = [
-    'lichess', 'cburnett', 'staunty', 'maestro', 'fresca', 'cardinal', 'merida', 'alpha',
+    'chesscom', 'lichess', 'cburnett', 'staunty', 'maestro', 'fresca', 'cardinal', 'merida', 'alpha',
     'california', 'companion', 'kosal', 'tatiana', 'gioco', 'governor', 'icpieces',
     'mpchess', 'cooke', 'chessnut', 'riohacha', 'leipzig', 'reillycraig', 'celtic', 'dubrovny',
   ];
@@ -24,7 +31,7 @@
   const DEFAULTS = {
     enabled: true,
     board: 'green',
-    pieces: 'gioco',     // closest lichess-hosted set to chess.com's look
+    pieces: 'chesscom',  // chess.com's own pieces
     piecesChosen: false, // true once the user picks a set in the popup
     navCollapsed: false,
     review: true,        // Game Review panel + move badges on analysed games
@@ -50,6 +57,8 @@
         chrome.storage.sync.get(DEFAULTS, (v) => {
           const s = Object.assign({}, DEFAULTS, v || {});
           if (!s.piecesChosen && s.pieces === 'lichess') s.pieces = DEFAULTS.pieces; // old default
+          // v1.2: switch everyone once to chess.com's pieces (they can pick another set again in the popup)
+          if (!v || !v.ccPieces) { s.pieces = 'chesscom'; s.ccPieces = true; saveSettings({ pieces: 'chesscom', ccPieces: true }); }
           resolve(s);
         });
       } catch (e) {
@@ -62,5 +71,5 @@
     try { chrome.storage.sync.set(patch); } catch (e) { /* extension reloaded */ }
   }
 
-  g.LCC = Object.assign(g.LCC || {}, { BOARDS, PIECE_SETS, DEFAULTS, boardSvg, loadSettings, saveSettings });
+  g.LCC = Object.assign(g.LCC || {}, { BOARDS, PIECE_SETS, CHESSCOM_PIECES, pieceUrl, DEFAULTS, boardSvg, loadSettings, saveSettings });
 })(typeof window !== 'undefined' ? window : self);
