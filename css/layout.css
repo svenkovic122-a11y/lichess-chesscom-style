@@ -520,8 +520,8 @@ html[data-lcc][data-lcc-fig] .pv_box .pv-san[data-lcc-pc]::first-letter { font-s
   html[data-lcc] main.round.lcc-gp-on .round__app__table { position: relative; overflow: hidden; }
   /* moves start under the header: 56 + 48 = 104px, the first 40px row is the player bar row */
   html[data-lcc] main.round.lcc-gp-on .round__app > :not(div):not(.lcc-review-btn) { margin-top: 64px !important; }
-  html[data-lcc] main.round.lcc-gp-on[data-lcc-tab="chat"] .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child):not(.message),
-  html[data-lcc] main.round.lcc-gp-on[data-lcc-tab="info"] .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child):not(.message) { visibility: hidden; }
+  html[data-lcc] main.round.lcc-gp-on[data-lcc-tab="chat"] .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child),
+  html[data-lcc] main.round.lcc-gp-on[data-lcc-tab="info"] .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child) { visibility: hidden; }
 }
 html[data-lcc] .lcc-gp { display: none; }
 @media (min-width: 1000px) {
@@ -562,12 +562,58 @@ html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > .messag
 html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > .message::before { font-size: 36px !important; line-height: 1 !important; margin: 0 !important; color: rgba(255, 255, 255, .4) !important; }
 html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > .message strong { display: block; margin-top: 4px; font: 600 16px var(--lcc-font); color: #fff; }
 
-/* Zen mode (lichess "z" key or the game menu): only the board, the player bars, the clocks and
-   the game controls. The panel header and tabs go, and lichess's logo + green "ZEN MODE" chip
-   becomes one small grey "Exit zen mode" button in the corner. */
-html[data-lcc] body.zen main.round .lcc-gp { display: none !important; }
-html[data-lcc] body.zen main.round .round__app > :not(div):not(.lcc-review-btn) { margin-top: 0 !important; }
-html[data-lcc] body.zen main.round .round__app > :not(div):not(.lcc-review-btn) > :last-child:not(:first-child):not(.message) { visibility: visible !important; }
+/* Zen mode (lichess "z" key or the game menu): a focus layout. The board takes the full window
+   height; a slim column beside it holds only the opponent (name + clock) at the top, the game
+   controls in the middle and you (clock + name) at the bottom. No panel, no tabs, no move list,
+   no ratings. Lichess's logo + green "ZEN MODE" chip becomes one small "Exit zen mode" button. */
+html[data-lcc] body.zen main.round .lcc-gp,
+html[data-lcc] body.zen main.round .round__app > :not(div):not(.lcc-review-btn),
+html[data-lcc] body.zen main.round .round__app .ruser rating,
+html[data-lcc] body.zen main.round .round__app .moretime { display: none !important; }
+html[data-lcc] body.zen main.round .round__app__table { display: none !important; }
+@media (min-width: 800px) and (orientation: landscape), (min-width: 1000px) {
+  html[data-lcc] body.zen main.round {
+    --lcc-zside: 240px;
+    --lcc-board: min(calc(100vh - 32px), calc(100vw - var(--lcc-zside) - 112px));
+    grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "app" !important;
+    justify-items: center; margin-top: 0 !important;
+  }
+  html[data-lcc] body.zen main.round .round__app {
+    grid-template-columns: var(--lcc-board) var(--lcc-zside) !important;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto minmax(0, 1fr) auto auto auto !important;
+    grid-template-areas:
+      "board user-top"
+      "board clock-top"
+      "board expi-top"
+      "board ."
+      "board voice"
+      "board controls"
+      "board kb-move"
+      "board ."
+      "board expi-bot"
+      "board clock-bot"
+      "board user-bot" !important;
+    column-gap: 32px !important; row-gap: 0 !important;
+  }
+  html[data-lcc] body.zen main.round .round__app__board { grid-area: board !important; margin: 0 !important; }
+  html[data-lcc] body.zen main.round .ruser-top { grid-area: user-top !important; }
+  html[data-lcc] body.zen main.round .ruser-bottom { grid-area: user-bot !important; }
+  html[data-lcc] body.zen main.round .material-top { grid-area: user-top !important; }
+  html[data-lcc] body.zen main.round .material-bottom { grid-area: user-bot !important; }
+  html[data-lcc] body.zen main.round .round__app .ruser { padding-right: 0 !important; }
+  html[data-lcc] body.zen main.round .rclock-top { grid-area: clock-top !important; margin: 8px 0 0 !important; }
+  html[data-lcc] body.zen main.round .rclock-bottom { grid-area: clock-bot !important; margin: 0 0 8px !important; }
+  html[data-lcc] body.zen main.round .rclock { justify-self: stretch !important; align-self: stretch !important; }
+  html[data-lcc] body.zen main.round .rclock .time {
+    width: 100% !important; min-width: 0 !important; height: 56px !important; line-height: 56px !important;
+    padding: 0 16px 0 48px !important; font: 600 34px/56px var(--lcc-font) !important; border-radius: 5px !important;
+  }
+  html[data-lcc] body.zen main.round .rclock.running .time::before { left: 14px; }
+  html[data-lcc] body.zen main.round .rcontrols { grid-area: controls !important; }
+  html[data-lcc] body.zen main.round .rcontrols .ricons { flex-wrap: wrap !important; justify-content: center !important; padding: 4px 0 !important; }
+  html[data-lcc] body.zen main.round .rcontrols .ricons .board-menu-toggle-btn { margin-left: 0 !important; }
+  html[data-lcc] body.zen main.round .rcontrols .follow-up { grid-template-columns: 1fr !important; padding: 0 !important; }
+}
 html[data-lcc] body.zen #zenzone { position: fixed !important; top: 12px !important; left: 12px !important; z-index: 10; display: flex !important; padding: 0 !important; margin: 0 !important; }
 html[data-lcc] body.zen #zenzone .zen-home { display: none !important; }
 html[data-lcc] body.zen #zentog {
@@ -579,6 +625,18 @@ html[data-lcc] body.zen #zentog {
 html[data-lcc] body.zen #zentog::before { content: "\2715" !important; font: 400 14px/1 var(--lcc-font) !important; color: inherit !important; }
 html[data-lcc] body.zen #zentog::after { content: "Exit zen mode"; font: 600 14px/1 var(--lcc-font); }
 html[data-lcc] body.zen #zentog:hover { background: rgba(255, 255, 255, .14) !important; color: #fff !important; }
+
+/* running clock: chess.com's clock-face icon (20px, in the 40px slot left of the time), its hand
+   jumping a quarter turn clockwise every second, like chess.com's ticking clock */
+html[data-lcc] .rclock .time { position: relative !important; }
+html[data-lcc] .rclock.running .time::before {
+  content: "" !important; position: absolute; left: 10px; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 !important;
+  background: currentColor !important; opacity: 1 !important; border-radius: 0 !important;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5.48,9a.93.93,0,0,0-.3.71v.58a.94.94,0,0,0,.3.71,1,1,0,0,0,.71.3h4.58a1,1,0,0,0,.71-.3.94.94,0,0,0,.29-.71V9.7A.92.92,0,0,0,11.48,9a1,1,0,0,0-.71-.27H6.19A1,1,0,0,0,5.48,9Z'/><path d='M19.22,6.1a9.9,9.9,0,0,0-2.14-3.18A10.23,10.23,0,0,0,13.9.78,9.76,9.76,0,0,0,10,0,9.86,9.86,0,0,0,6.1.78,10,10,0,0,0,.78,6.1,9.81,9.81,0,0,0,0,10a9.81,9.81,0,0,0,.78,3.9A10,10,0,0,0,6.1,19.22,9.86,9.86,0,0,0,10,20a9.76,9.76,0,0,0,3.89-.78,10.23,10.23,0,0,0,3.18-2.14,9.9,9.9,0,0,0,2.14-3.18A9.81,9.81,0,0,0,20,10,9.81,9.81,0,0,0,19.22,6.1ZM17.07,13a7.65,7.65,0,0,1-1.65,2.42A7.81,7.81,0,0,1,13,17.06a7.46,7.46,0,0,1-3,.6,7.51,7.51,0,0,1-3-.6,7.74,7.74,0,0,1-2.43-1.65A8,8,0,0,1,2.94,13a7.46,7.46,0,0,1-.6-3,7.46,7.46,0,0,1,.6-3A8,8,0,0,1,4.58,4.59,7.74,7.74,0,0,1,7,2.94a7.51,7.51,0,0,1,3-.6,7.45,7.45,0,0,1,3,.6,7.74,7.74,0,0,1,2.43,1.65A7.65,7.65,0,0,1,17.07,7a7.46,7.46,0,0,1,.6,3A7.46,7.46,0,0,1,17.07,13Z'/></svg>") center / 20px 20px no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5.48,9a.93.93,0,0,0-.3.71v.58a.94.94,0,0,0,.3.71,1,1,0,0,0,.71.3h4.58a1,1,0,0,0,.71-.3.94.94,0,0,0,.29-.71V9.7A.92.92,0,0,0,11.48,9a1,1,0,0,0-.71-.27H6.19A1,1,0,0,0,5.48,9Z'/><path d='M19.22,6.1a9.9,9.9,0,0,0-2.14-3.18A10.23,10.23,0,0,0,13.9.78,9.76,9.76,0,0,0,10,0,9.86,9.86,0,0,0,6.1.78,10,10,0,0,0,.78,6.1,9.81,9.81,0,0,0,0,10a9.81,9.81,0,0,0,.78,3.9A10,10,0,0,0,6.1,19.22,9.86,9.86,0,0,0,10,20a9.76,9.76,0,0,0,3.89-.78,10.23,10.23,0,0,0,3.18-2.14,9.9,9.9,0,0,0,2.14-3.18A9.81,9.81,0,0,0,20,10,9.81,9.81,0,0,0,19.22,6.1ZM17.07,13a7.65,7.65,0,0,1-1.65,2.42A7.81,7.81,0,0,1,13,17.06a7.46,7.46,0,0,1-3,.6,7.51,7.51,0,0,1-3-.6,7.74,7.74,0,0,1-2.43-1.65A8,8,0,0,1,2.94,13a7.46,7.46,0,0,1-.6-3,7.46,7.46,0,0,1,.6-3A8,8,0,0,1,4.58,4.59,7.74,7.74,0,0,1,7,2.94a7.51,7.51,0,0,1,3-.6,7.45,7.45,0,0,1,3,.6,7.74,7.74,0,0,1,2.43,1.65A7.65,7.65,0,0,1,17.07,7a7.46,7.46,0,0,1,.6,3A7.46,7.46,0,0,1,17.07,13Z'/></svg>") center / 20px 20px no-repeat;
+  animation: lcc-clock-tick 4s steps(4, end) infinite !important;
+}
+@keyframes lcc-clock-tick { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 /* arrow buttons under the moves: four big buttons across the panel */
 html[data-lcc] main.round .round__app > :not(div):not(.lcc-review-btn) > :first-child:has(.fbt) { display: flex !important; gap: 8px !important; }

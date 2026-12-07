@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lichess, chess.com style",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Makes lichess.org look and feel like chess.com: sidebar navigation, green board, chess.com-style play, puzzle and game-review screens.",
   "permissions": [
     "storage"
