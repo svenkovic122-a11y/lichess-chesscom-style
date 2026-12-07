@@ -54,7 +54,8 @@
         "src/analysis.js",
         "src/figs.js",
         "src/review.js",
-        "src/brand.js"
+        "src/brand.js",
+        "src/boardfix.js"
       ],
       "run_at": "document_end"
     }

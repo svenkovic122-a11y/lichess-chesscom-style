@@ -74,6 +74,7 @@ src/analysis.js  analysis board: player names, eval-bar score, score-box colours
 src/review.js    Game Review engine + UI
 src/gamepanel.js live game panel: header, Moves / Chat / Info tabs
 src/figs.js      marks moves that start with a piece (for the notation font)
+src/boardfix.js  keeps piece click/drag hitboxes lined up after the layout moves the board
 src/bg.js        background worker: fetches chess.com's notation font
 src/brand.js     wording tweaks (sentence-case headings, menu labels)
 css/*.css        theme, board, shell, pages, review, polish, layout
