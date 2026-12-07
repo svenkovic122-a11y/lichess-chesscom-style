@@ -6,7 +6,7 @@ A Chrome / Brave (Manifest V3) extension that makes lichess.org look and behave 
 
 ## Install
 
-1. Download `lichess-chesscom-style-v1.2.0.zip` from the [latest release](https://github.com/svenkovic122-a11y/lichess-chesscom-style/releases/latest) and unzip it.
+1. Download `lichess-chesscom-style-v1.2.1.zip` from the [latest release](https://github.com/svenkovic122-a11y/lichess-chesscom-style/releases/latest) and unzip it.
 
 ### Load it unpacked
 
@@ -23,7 +23,7 @@ A Chrome / Brave (Manifest V3) extension that makes lichess.org look and behave 
 | Navigation | Left sidebar like chess.com (Play, Puzzles, Learn, Watch, News, Social, More) with hover flyouts, player search with autocomplete, Sign Up / Log In, collapse to icons. Lichess's own notifications, challenges and user menu stay working, docked at the bottom of the sidebar. |
 | Board | chess.com green board (plus 7 other color themes), chess.com's own Neo pieces by default (any lichess set can be picked instead), coordinates in the square corners, yellow last-move highlight, grey legal-move dots and capture rings, orange arrows |
 | Home / Play | chess.com Play screen: big board with Opponent / You bars and clocks, New Game / Lobby / Players tabs, a time-control picker grouped Bullet / Blitz / Rapid / Classical, one big green **Start Game** button (lichess's real quick pairing; click again to cancel), Play a Friend, Play Computer, Custom Game, Tournaments, live player and game counts |
-| Live game | chess.com layout: 40px player bars with avatar, name, rating and captured pieces above and below the board, 140×40 clocks (white/dark, red when low), a full-height board, and a 500px panel like chess.com's: Play / New Game / Games / Players header, Moves / Chat / Info tabs (lichess's chat and game info move into the panel), the moves as a number / white / black table, five 48px arrow buttons, and Draw / Resign as small text buttons. A green **Game Review** button appears when the game ends. |
+| Live game | chess.com layout: 40px player bars with avatar, name, rating and captured pieces above and below the board, 140×40 clocks (white/dark, red when low), a full-height board, and a 500px panel like chess.com's: Play / New Game / Games / Players header, Moves / Chat / Info tabs (lichess's chat and game info move into the panel), the moves as a number / white / black table, five 48px arrow buttons, and Draw / Resign as small text buttons. A green **Game Review** button appears when the game ends. Zen mode (press `z`) keeps only the board, players, clocks and game controls, with a small "Exit zen mode" button. |
 | Game Review | On finished, analysed games: accuracy for both players, counts of Best / Excellent / Good / Book / Inaccuracy / Mistake / Miss / Blunder / Great, key moments, a coach line per move ("Nf3 is a mistake. Nd4 was best."), badges in the move list and on the board square. Built on lichess's free server analysis. If a game isn't analysed yet, it can request the analysis (needs a lichess login). |
 | Analysis | chess.com analysis layout: player bars above and below the board, a 30px eval bar on the left with the score printed on it, an "Analysis" panel with 3 engine lines and white/black score boxes, the move list in 30px rows with chess.com's piece icons, four big arrow buttons plus Explore / Practice / More |
 | Puzzles | Big "Puzzles" header, the prompt as a coach speech bubble at the top, move list hidden while solving, rounded hint / solution buttons, green/red success and fail states, themed Storm / Racer / Streak |
